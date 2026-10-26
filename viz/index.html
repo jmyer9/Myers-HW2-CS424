@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Division St Closure Traffic</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb; --panel: #f4f3f0; --ink: #0b0b0b; --ink2: #52514e; --muted: #8a8984;
+    --grid: #e6e5e1; --road: #ecebe7; --centerline: #c9c8c3; --accent: #0b0b0b;
+    --g-car_van: #2a78d6; --g-gas_small: #eb6834; --g-pedestrian: #1baf7a; --g-e_scooter: #eda100;
+    --g-pedal: #e87ba4; --g-construction: #8a8984; --g-other: #b9b8b2;
+    --p1: #2a78d6; --p2: #86b6ef; --p3: #e6e5e1; --p-alt: #eb6834;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --surface: #1a1a19; --panel: #232321; --ink: #f0efec; --ink2: #c3c2b7; --muted: #8f8e88;
+      --grid: #353532; --road: #2a2a28; --centerline: #4a4a46; --accent: #f0efec;
+      --g-car_van: #3987e5; --g-gas_small: #d95926; --g-pedestrian: #199e70; --g-e_scooter: #c98500;
+      --g-pedal: #d55181; --g-construction: #77766f; --g-other: #5d5c57;
+      --p1: #3987e5; --p2: #1c5cab; --p3: #3a3a37; --p-alt: #d95926;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #1a1a19; --panel: #232321; --ink: #f0efec; --ink2: #c3c2b7; --muted: #8f8e88;
+    --grid: #353532; --road: #2a2a28; --centerline: #4a4a46; --accent: #f0efec;
+    --g-car_van: #3987e5; --g-gas_small: #d95926; --g-pedestrian: #199e70; --g-e_scooter: #c98500;
+    --g-pedal: #d55181; --g-construction: #77766f; --g-other: #5d5c57;
+    --p1: #3987e5; --p2: #1c5cab; --p3: #3a3a37; --p-alt: #d95926;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--ink);
+         font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--ink2); margin: 0 0 14px; max-width: 820px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center;
+              padding: 10px 12px; background: var(--panel); border-radius: 8px; margin-bottom: 14px; }
+  .controls label.h { font-size: 12px; color: var(--ink2); text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; }
+  .seg { display: inline-flex; border: 1px solid var(--grid); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; color: var(--ink2); padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .legend button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--grid);
+                   background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 10px 3px 6px;
+                   font: inherit; font-size: 12.5px; cursor: pointer; }
+  .legend button .sw { width: 12px; height: 12px; border-radius: 3px; }
+  .legend button[aria-pressed="false"] { opacity: .38; }
+  .layout { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--grid); border-radius: 10px; padding: 12px 12px 8px; min-width: 0; }
+  .card h2 { font-size: 14px; margin: 0 0 2px; }
+  .card .hint { font-size: 12px; color: var(--ink2); margin: 0 0 8px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--ink2); font-size: 11px; }
+  .axis-label { font-size: 11.5px; fill: var(--ink2); }
+  .cell-bg { fill: var(--surface); stroke: var(--grid); }
+  .cell-empty { fill: url(#hatch); stroke: var(--grid); }
+  .sess { cursor: pointer; }
+  .sess .hit { fill: transparent; }
+  .sess .frame { fill: none; stroke: none; }
+  .sess.selected .frame { stroke: var(--accent); stroke-width: 2; fill: none; }
+  .sess .id { font-size: 9.5px; }
+  .sess.crew .id { fill: var(--g-gas_small); font-weight: 700; }
+  .row-btn { cursor: pointer; }
+  .row-btn:hover text { fill: var(--ink); text-decoration: underline; }
+  .road { fill: var(--road); }
+  .centerline { stroke: var(--centerline); stroke-dasharray: 6 5; }
+  .unit { stroke: var(--surface); stroke-width: 1; }
+  .unit.repeat { fill-opacity: 0 !important; stroke-width: 1.5; }
+  .dim { opacity: .12; }
+  .strip-title { font-size: 12.5px; fill: var(--ink); font-weight: 600; }
+  .strip-meta { font-size: 11px; fill: var(--ink2); }
+  .empty-min { fill: var(--muted); }
+  .bottom { margin-top: 18px; }
+  #tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: var(--surface);
+         padding: 7px 9px; border-radius: 6px; font-size: 12px; max-width: 260px; opacity: 0; transition: opacity .08s; }
+  #tip b { font-weight: 650; }
+  .note { font-size: 12px; color: var(--ink2); margin-top: 6px; }
+  details { margin-top: 18px; font-size: 13px; }
+  table { border-collapse: collapse; font-size: 12px; width: 100%; }
+  th, td { text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--grid); }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  .tablewrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Who uses a closed road?</h1>
+  <p class="sub">20 fifteen-minute sessions on Division St (Humboldt Park), Sept 14–30 2026. Pick sessions in the
+    grid to replay them minute by minute on the right; the bars at the bottom compare how the selection uses the street
+    against each location.</p>
+
+  <div class="controls">
+    <div><label class="h">Grid shows</label>
+      <span class="seg" id="metric">
+        <button data-v="small" aria-pressed="true">Small motorized</button>
+        <button data-v="all" aria-pressed="false">All traffic</button>
+      </span></div>
+    <div><label class="h">Count</label>
+      <span class="seg" id="countmode">
+        <button data-v="passes" aria-pressed="true">Passes</button>
+        <button data-v="unique" aria-pressed="false">Unique groups</button>
+      </span></div>
+    <div style="flex:1 1 420px"><label class="h">Highlight</label>
+      <span class="legend" id="legend"></span></div>
+  </div>
+
+  <div class="layout">
+    <section class="card">
+      <h2>When and where: one bar per session</h2>
+      <p class="hint">Click a bar to select it (shift-click to add). Click a row label to select the whole row.
+        <b style="color:var(--g-gas_small)">Orange IDs</b> = construction crew working.</p>
+      <svg id="grid"></svg>
+    </section>
+    <section class="card">
+      <h2>Replay: the street, minute by minute</h2>
+      <p class="hint">Eastbound above the dashed line, westbound below, crossing / unknown on it. Each square is one
+        person or vehicle; hollow squares are riders coming back for another lap.</p>
+      <svg id="strips"></svg>
+    </section>
+  </div>
+
+  <section class="card bottom">
+    <h2>How the street is used: selection vs. each location</h2>
+    <p class="hint">Share of units. n = people or vehicles in that bar.</p>
+    <svg id="compare"></svg>
+  </section>
+
+  <details>
+    <summary>Table view of all sessions</summary>
+    <div class="tablewrap"><table id="tbl"></table></div>
+  </details>
+  <p class="note">Data: observed by hand from a balcony (A), the Spalding barrier (B) and Homan (C). Sampling is uneven:
+    B and C have no 9 pm sessions and C has no 6:30 pm session, so those cells are marked “no data”, not zero.</p>
+</main>
+<div id="tip"></div>
+
+<script src="lib/d3.min.js"></script>
+<script src="data.js"></script>
+<script>
+const {sessions, events} = window.TRAFFIC;
+const GROUPS = ["car_van", "gas_small", "pedestrian", "e_scooter", "pedal", "construction", "other"];
+const GLABEL = {car_van: "Car / van", gas_small: "Minibike · moped · motorcycle", pedestrian: "Pedestrian",
+  e_scooter: "E-scooter", pedal: "Bike · e-bike · kick scooter", construction: "Construction vehicle", other: "Other"};
+const SMALL = ["e_scooter", "gas_small"];
+const SLOTS = ["08:00", "15:00", "18:30", "21:00"];
+const SLOTLAB = {"08:00": "8 am", "15:00": "3 pm", "18:30": "6:30 pm", "21:00": "9 pm"};
+const ROWS = [["A","weekday"],["A","weekend"],["B","weekday"],["B","weekend"],["C","weekday"],["C","weekend"]];
+const LOCLAB = {A: "A inside", B: "B barrier", C: "C outside"};
+const col = g => `var(--g-${g})`;
+
+const state = {
+  metric: "small", countmode: "passes",
+  on: new Set(GROUPS),
+  selected: new Set(["P1", "S06", "S15"]),   // the three sessions from the A1 sketch
+};
+
+// ---------- derived numbers
+const evBySession = d3.group(events, d => d.session_id);
+function groupCounts(sid) {
+  const out = Object.fromEntries(GROUPS.map(g => [g, 0]));
+  for (const e of evBySession.get(sid) || []) {
+    if (e.is_empty_minute) continue;
+    if (state.countmode === "unique" && e.is_repeat) continue;
+    out[e.mode_group] += e.count;
+  }
+  return out;
+}
+const sessById = new Map(sessions.map(s => [s.session_id, s]));
+
+// ---------- tooltip
+const tip = d3.select("#tip");
+function showTip(ev, html) {
+  tip.html(html).style("opacity", 1);
+  const w = tip.node().offsetWidth, h = tip.node().offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+  tip.style("left", x + "px").style("top", y + "px");
+}
+const hideTip = () => tip.style("opacity", 0);
+
+// ---------- controls
+function seg(id, key) {
+  d3.selectAll(`#${id} button`).on("click", function () {
+    state[key] = this.dataset.v;
+    d3.selectAll(`#${id} button`).attr("aria-pressed", function () { return this.dataset.v === state[key]; });
+    renderAll();
+  });
+}
+seg("metric", "metric"); seg("countmode", "countmode");
+
+const legend = d3.select("#legend").selectAll("button").data(GROUPS).join("button")
+  .attr("aria-pressed", true)
+  .html(g => `<span class="sw" style="background:${col(g)}"></span>${GLABEL[g]}`)
+  .on("click", (ev, g) => {
+    if (ev.altKey || ev.metaKey) { state.on = new Set([g]); }
+    else if (state.on.has(g)) { state.on.delete(g); if (!state.on.size) state.on = new Set(GROUPS); }
+    else state.on.add(g);
+    renderAll();
+  });
+
+// ---------- view 1: session grid
+function renderGrid() {
+  const W = 470, left = 82, top = 26, cw = (W - left) / 4, ch = 74, H = top + ch * ROWS.length + 6;
+  const svg = d3.select("#grid").attr("viewBox", `0 0 ${W} ${H}`);
+  svg.selectAll("*").remove();
+  svg.append("defs").append("pattern").attr("id", "hatch").attr("width", 7).attr("height", 7)
+    .attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)")
+    .append("line").attr("y2", 7).attr("stroke", "var(--grid)").attr("stroke-width", 2);
+
+  const groupsShown = (state.metric === "small" ? SMALL : GROUPS).filter(g => state.on.has(g));
+  const totals = sessions.map(s => { const c = groupCounts(s.session_id); return d3.sum(groupsShown, g => c[g]); });
+  const ymax = Math.max(state.metric === "small" ? 12 : 60, d3.max(totals));
+  const y = d3.scaleLinear([0, ymax], [0, ch - 36]);
+
+  SLOTS.forEach((sl, j) => svg.append("text").attr("x", left + cw * j + cw / 2).attr("y", 14)
+    .attr("text-anchor", "middle").attr("class", "axis-label").text(SLOTLAB[sl]));
+
+  ROWS.forEach(([loc, day], i) => {
+    const rowSess = sessions.filter(s => s.location === loc && s.day_type === day);
+    const rb = svg.append("g").attr("class", "row-btn").attr("transform", `translate(0,${top + ch * i})`)
+      .on("click", () => { state.selected = new Set(rowSess.map(s => s.session_id)); renderAll(); });
+    rb.append("text").attr("x", 0).attr("y", ch / 2 - 2).attr("class", "axis-label")
+      .style("font-weight", 600).text(LOCLAB[loc]);
+    rb.append("text").attr("x", 0).attr("y", ch / 2 + 12).attr("class", "axis-label").text(day);
+
+    SLOTS.forEach((sl, j) => {
+      const x0 = left + cw * j, y0 = top + ch * i;
+      const cs = rowSess.filter(s => s.slot === sl);
+      svg.append("rect").attr("x", x0).attr("y", y0).attr("width", cw).attr("height", ch)
+        .attr("class", cs.length ? "cell-bg" : "cell-empty");
+      if (!cs.length) {
+        svg.append("text").attr("x", x0 + cw / 2).attr("y", y0 + ch / 2 + 4).attr("text-anchor", "middle")
+          .style("font-style", "italic").style("fill", "var(--muted)").text("no data");
+        return;
+      }
+      const bw = Math.min(26, (cw - 16) / cs.length - 6);
+      const span = cs.length * (bw + 6) - 6;
+      cs.forEach((s, k) => {
+        const bx = x0 + cw / 2 - span / 2 + k * (bw + 6), base = y0 + ch - 16;
+        const c = groupCounts(s.session_id);
+        const g = svg.append("g").attr("class", "sess" + (s.crew_active === "Y" ? " crew" : "") +
+          (state.selected.has(s.session_id) ? " selected" : ""));
+        let yy = base;
+        const shown = state.metric === "small" ? SMALL : GROUPS;
+        shown.forEach(gr => {
+          const h = y(c[gr]);
+          if (h <= 0) return;
+          g.append("rect").attr("x", bx).attr("y", yy - h).attr("width", bw).attr("height", Math.max(h - 1.5, 1))
+            .attr("rx", 2).attr("fill", col(gr)).attr("class", state.on.has(gr) ? "" : "dim");
+          yy -= h;
+        });
+        const tot = d3.sum(groupsShown, gr => c[gr]);
+        g.append("text").attr("x", bx + bw / 2).attr("y", Math.min(yy, base) - 3).attr("text-anchor", "middle")
+          .style("font-size", "10px").style("fill", "var(--ink)").text(tot);
+        g.append("text").attr("class", "id").attr("x", bx + bw / 2).attr("y", base + 12)
+          .attr("text-anchor", "middle").text(s.session_id);
+        g.append("rect").attr("class", "frame").attr("x", bx - 3).attr("y", y0 + 4).attr("width", bw + 6)
+          .attr("height", ch - 6).attr("rx", 4);
+        g.append("rect").attr("class", "hit").attr("x", bx - 3).attr("y", y0 + 2).attr("width", bw + 6).attr("height", ch - 4);
+        g.on("click", ev => {
+          const id = s.session_id;
+          if (ev.shiftKey) { state.selected.has(id) ? state.selected.delete(id) : state.selected.add(id); }
+          else state.selected = new Set([id]);
+          if (!state.selected.size) state.selected.add(id);
+          renderAll();
+        }).on("mousemove", ev => {
+          const lines = (state.metric === "small" ? SMALL : GROUPS)
+            .map(gr => `${GLABEL[gr]}: <b>${c[gr]}</b>`).join("<br>");
+          showTip(ev, `<b>${s.session_id}</b> · ${s.date} · ${s.start_time}–${s.end_time}<br>` +
+            `${s.weather}, ${s.temp_f}°F · crew ${s.crew_active === "Y" ? "working" : "not working"} · ` +
+            `${s.equipment_count} machines<br>${lines}` + (s.notes ? `<br><i>${s.notes}</i>` : ""));
+        }).on("mouseleave", hideTip);
+      });
+    });
+  });
+}
+
+// ---------- view 2: street strips
+function renderStrips() {
+  const sel = sessions.filter(s => state.selected.has(s.session_id))
+    .sort((a, b) => d3.ascending(SLOTS.indexOf(a.slot), SLOTS.indexOf(b.slot)) ||
+                    d3.ascending(a.session_id, b.session_id));
+  const W = 760, left = 10, right = 10, sq = 8, gap = 1.5, bandH = 156, top = 8;
+  const x = d3.scaleLinear([0, 15], [left, W - right]);
+  const H = top + sel.length * bandH + 22;
+  const svg = d3.select("#strips").attr("viewBox", `0 0 ${W} ${H}`);
+  svg.selectAll("*").remove();
+
+  sel.forEach((s, i) => {
+    const g = svg.append("g").attr("transform", `translate(0,${top + i * bandH})`);
+    const mid = 78;
+    const c = groupCounts(s.session_id);
+    g.append("text").attr("class", "strip-title").attr("x", left).attr("y", 12)
+      .text(`${s.session_id} · ${LOCLAB[s.location]} · ${s.day_type} ${SLOTLAB[s.slot]}`);
+    g.append("text").attr("class", "strip-meta").attr("x", W - right).attr("y", 12).attr("text-anchor", "end")
+      .text(`${s.date} · ${s.weather} ${s.temp_f}°F · crew ${s.crew_active} · ${d3.sum(GROUPS, gr => c[gr])} units`);
+    g.append("rect").attr("class", "road").attr("x", left).attr("width", W - left - right)
+      .attr("y", mid - 50).attr("height", 100).attr("rx", 4);
+    g.append("line").attr("class", "centerline").attr("x1", left).attr("x2", W - right).attr("y1", mid).attr("y2", mid);
+    g.append("text").attr("x", left + 4).attr("y", mid - 38).style("font-size", "10px").text("E →");
+    g.append("text").attr("x", left + 4).attr("y", mid + 46).style("font-size", "10px").text("← W");
+
+    // stack units per (minute, side), each event a run of squares
+    const ev = (evBySession.get(s.session_id) || []);
+    const stackE = {}, stackW = {}, stackC = {};
+    ev.forEach(e => {
+      const cx = x(e.minute + 0.5);
+      if (e.is_empty_minute) {
+        g.append("circle").attr("class", "empty-min").attr("cx", cx).attr("cy", mid).attr("r", 2)
+          .on("mousemove", m => showTip(m, `${e.time} · nothing passed this minute`)).on("mouseleave", hideTip);
+        return;
+      }
+      if (state.countmode === "unique" && e.is_repeat) return;
+      const side = e.direction === "E" ? "E" : e.direction === "W" ? "W" : "C";
+      const st = side === "E" ? stackE : side === "W" ? stackW : stackC;
+      for (let u = 0; u < e.count; u++) {
+        const k = st[e.minute] = (st[e.minute] || 0) + 1;
+        const colIdx = (k - 1) % 5, rowIdx = Math.floor((k - 1) / 5);
+        const ux = cx - 2.5 * (sq + gap) + colIdx * (sq + gap);
+        let uy;
+        if (side === "E") uy = mid - 4 - (rowIdx + 1) * (sq + gap);
+        else if (side === "W") uy = mid + 4 + rowIdx * (sq + gap);
+        else uy = mid - sq / 2 + (rowIdx % 2 ? 1 : -1) * Math.ceil(rowIdx / 2) * (sq + gap);
+        g.append("rect").attr("class", "unit" + (e.is_repeat ? " repeat" : "") + (state.on.has(e.mode_group) ? "" : " dim"))
+          .attr("x", ux).attr("y", uy).attr("width", sq).attr("height", sq).attr("rx", 1.5)
+          .attr("fill", col(e.mode_group)).style("stroke", e.is_repeat ? col(e.mode_group) : null)
+          .on("mousemove", m => showTip(m,
+            `<b>${e.time}</b> · ${e.mode.replace("_", " ")} × ${e.count}<br>` +
+            `direction ${e.direction} · ${e.path} · ${e.purpose.replace(/_/g, " ")}` +
+            (e.children_present === "Y" ? " · kids" : "") + (e.notes ? `<br><i>${e.notes}</i>` : "")))
+          .on("mouseleave", hideTip);
+      }
+    });
+    // minute ticks
+    d3.range(0, 16, 5).forEach(m => {
+      g.append("text").attr("x", x(m)).attr("y", mid + 64).attr("text-anchor", (m === 0 ? "start" : m === 15 ? "end" : "middle"))
+        .style("font-size", "10px").text(m === 0 ? s.start_time : `+${m} min`);
+    });
+  });
+  if (!sel.length) svg.append("text").attr("x", 10).attr("y", 20).text("Select a session in the grid.");
+}
+
+// ---------- view 3: comparison bars
+function renderCompare() {
+  const selIds = [...state.selected];
+  const keep = e => !e.is_empty_minute && !(state.countmode === "unique" && e.is_repeat);
+  const panels = [
+    {title: "Pedestrians: where they walk", f: e => e.mode === "pedestrian", key: "path",
+     cats: ["roadway", "both", "sidewalk"], fill: ["var(--p1)", "var(--p2)", "var(--p3)"]},
+    {title: "Bikes & scooters: where they ride", f: e => ["e_scooter", "gas_small", "pedal"].includes(e.mode_group), key: "path",
+     cats: ["roadway", "both", "sidewalk"], fill: ["var(--p1)", "var(--p2)", "var(--p3)"]},
+    {title: "Cars & vans: why they're there", f: e => e.mode_group === "car_van", key: "purpose",
+     cats: ["through", "unclear", "stops_or_parks"], fill: ["var(--p1)", "var(--p3)", "var(--p-alt)"]},
+  ];
+  const rows = [
+    {label: "Selection", ids: new Set(selIds), bold: true},
+    ...["A", "B", "C"].map(l => ({label: LOCLAB[l], ids: new Set(sessions.filter(s => s.location === l).map(s => s.session_id))})),
+  ];
+  const W = 1240, pw = W / 3, left = 84, rh = 24, top = 30, H = top + rows.length * (rh + 8) + 30;
+  const svg = d3.select("#compare").attr("viewBox", `0 0 ${W} ${H}`);
+  svg.selectAll("*").remove();
+  panels.forEach((p, pi) => {
+    const g = svg.append("g").attr("transform", `translate(${pi * pw},0)`);
+    const x = d3.scaleLinear([0, 1], [left, pw - 62]);
+    g.append("text").attr("x", left).attr("y", 14).style("font-weight", 600).style("fill", "var(--ink)").text(p.title);
+    rows.forEach((r, ri) => {
+      const ev = events.filter(e => r.ids.has(e.session_id) && keep(e) && p.f(e));
+      const n = d3.sum(ev, e => e.count);
+      const yy = top + ri * (rh + 8);
+      g.append("text").attr("x", 0).attr("y", yy + rh / 2 + 4).style("font-weight", r.bold ? 700 : 400)
+        .style("fill", r.bold ? "var(--ink)" : "var(--ink2)").text(r.label);
+      if (!n) { g.append("text").attr("x", left).attr("y", yy + rh / 2 + 4).style("font-style", "italic").text("none in selection"); return; }
+      let acc = 0;
+      p.cats.forEach((c, ci) => {
+        const v = d3.sum(ev.filter(e => e[p.key] === c), e => e.count) / n;
+        if (v > 0) {
+          g.append("rect").attr("x", x(acc)).attr("y", yy).attr("width", Math.max(x(acc + v) - x(acc) - 2, 0.5))
+            .attr("height", rh).attr("rx", 3).attr("fill", p.fill[ci])
+            .on("mousemove", m => showTip(m, `${r.label} · ${c.replace(/_/g, " ")}: <b>${Math.round(v * 100)}%</b>`))
+            .on("mouseleave", hideTip);
+          if (v >= 0.1) g.append("text").attr("x", x(acc + v / 2)).attr("y", yy + rh / 2 + 4).attr("text-anchor", "middle")
+            .style("fill", ci === 0 || (ci === 2 && p.key === "purpose") ? "#fff" : "var(--ink)").style("pointer-events", "none")
+            .text(Math.round(v * 100) + "%");
+        }
+        acc += v;
+      });
+      g.append("text").attr("x", pw - 56).attr("y", yy + rh / 2 + 4).attr("text-anchor", "start")
+        .style("font-size", "10.5px").text(`n=${n}`);
+    });
+    // legend
+    let lx = left;
+    p.cats.forEach((c, ci) => {
+      const yy = top + rows.length * (rh + 8) + 10;
+      g.append("rect").attr("x", lx).attr("y", yy).attr("width", 11).attr("height", 11).attr("rx", 2)
+        .attr("fill", p.fill[ci]).attr("stroke", "var(--grid)");
+      const t = g.append("text").attr("x", lx + 15).attr("y", yy + 9.5).text(c.replace(/_/g, " "));
+      lx += 15 + t.node().getComputedTextLength() + 16;
+    });
+  });
+}
+
+// ---------- table view
+function renderTable() {
+  const cols = ["session_id", "cell", "date", "crew_active", ...GROUPS.map(g => "n_" + g), "n_small_motor_unique", "n_total"];
+  const t = d3.select("#tbl");
+  t.selectAll("*").remove();
+  t.append("thead").append("tr").selectAll("th").data(cols).join("th").text(c => c.replace("n_", ""));
+  t.append("tbody").selectAll("tr").data(sessions).join("tr").selectAll("td").data(r => cols.map(c => r[c])).join("td").text(d => d);
+}
+
+function renderAll() {
+  legend.attr("aria-pressed", g => state.on.has(g));
+  renderGrid(); renderStrips(); renderCompare();
+}
+renderTable();
+renderAll();
+</script>
+</body>
+</html>

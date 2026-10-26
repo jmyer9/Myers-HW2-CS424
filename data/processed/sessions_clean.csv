@@ -1,0 +1,21 @@
+session_id,date,day_type,start_time,end_time,location,temp_f,weather,crew_active,equipment_count,barriers,notes,slot,late_min,is_pilot,location_name,cell,daylight,special_day
+P1,2026-09-14,weekday,14:45,15:00,A,76,sunny,Y,2,partial,"PILOT; clear, dry after, front",15:00,-15,True,A inside closure,A weekday 15:00,True,False
+S01,2026-09-15,weekday,21:03,21:18,A,74,other,N,2,partial,"clear night, dark; started 3 min late",21:00,3,False,A inside closure,A weekday 21:00,False,False
+S02,2026-09-16,weekday,15:01,15:16,C,75,rain,N,0,open,light rain; started 1 min late,15:00,1,False,C outside,C weekday 15:00,True,False
+S03,2026-09-17,weekday,18:30,18:45,A,78,cloudy,N,2,partial,"humid, rain earlier in day",18:30,0,False,A inside closure,A weekday 18:30,True,False
+S04,2026-09-18,weekday,08:00,08:15,C,67,cloudy,N,0,open,cloudy clearing to sun,08:00,0,False,C outside,C weekday 08:00,True,False
+S05,2026-09-19,weekend,15:02,15:17,B,72,cloudy,N,1,partial,overcast to sunny; started 2 min late,15:00,2,False,B barrier,B weekend 15:00,True,False
+S06,2026-09-19,weekend,18:31,18:46,A,69,cloudy,N,2,partial,overcast to sunny; started 1 min late,18:30,1,False,A inside closure,A weekend 18:30,True,False
+S07,2026-09-20,weekend,08:00,08:15,B,61,cloudy,N,1,open,barricades pushed onto parkway overnight; overcast,08:00,0,False,B barrier,B weekend 08:00,True,False
+S08,2026-09-20,weekend,15:00,15:15,A,68,cloudy,N,2,partial,overcast,15:00,0,False,A inside closure,A weekend 15:00,True,False
+S09,2026-09-21,weekday,15:03,15:18,B,65,rain,Y,2,partial,light rain; started 3 min late,15:00,3,False,B barrier,B weekday 15:00,True,False
+S10,2026-09-22,weekday,08:00,08:15,A,58,cloudy,Y,3,partial,paver on site; overcast,08:00,0,False,A inside closure,A weekday 08:00,True,False
+S11,2026-09-23,weekday,18:31,18:46,B,65,sunny,N,2,partial,"sun, clouds building; started 1 min late",18:30,1,False,B barrier,B weekday 18:30,True,False
+S12,2026-09-25,weekday,15:03,15:18,A,65,cloudy,Y,3,partial,"CPS no school (PD day); paver on site; overcast, cool; started 3 min late",15:00,3,False,A inside closure,A weekday 15:00,True,True
+S13,2026-09-26,weekend,08:00,08:15,A,56,sunny,N,3,partial,partly cloudy,08:00,0,False,A inside closure,A weekend 08:00,True,False
+S14,2026-09-26,weekend,15:00,15:15,C,66,sunny,N,0,open,partly cloudy,15:00,0,False,C outside,C weekend 15:00,True,False
+S15,2026-09-26,weekend,21:00,21:15,A,60,other,N,3,partial,"clear night, dark",21:00,0,False,A inside closure,A weekend 21:00,False,False
+S16,2026-09-27,weekend,15:02,15:17,A,70,sunny,N,3,partial,"clear, dry; started 2 min late",15:00,2,False,A inside closure,A weekend 15:00,True,False
+S17,2026-09-27,weekend,18:30,18:45,A,66,sunny,N,3,partial,"clear, dry",18:30,0,False,A inside closure,A weekend 18:30,True,False
+S18,2026-09-28,weekday,18:31,18:46,A,65,sunny,N,3,partial,scattered clouds; started 1 min late,18:30,1,False,A inside closure,A weekday 18:30,True,False
+S19,2026-09-30,weekday,15:00,15:15,A,70,rain,N,3,partial,"machines parked, no crew; steady rain",15:00,0,False,A inside closure,A weekday 15:00,True,False
