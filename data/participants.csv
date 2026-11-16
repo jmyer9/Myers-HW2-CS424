@@ -1,0 +1,11 @@
+participant_id,group,took_vis_class,reads_charts,cs424_student
+P01,G1,N,sometimes,N
+P02,G4,N,rarely,N
+P03,G2,Y,often,Y
+P04,G3,Y,often,Y
+P05,G1,Y,sometimes,N
+P06,G4,N,rarely,N
+P07,G2,N,sometimes,N
+P08,G3,Y,often,Y
+P09,G1,N,sometimes,N
+P10,G4,Y,sometimes,Y

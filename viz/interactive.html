@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Division St closure - interactive version</title>
+<link rel="stylesheet" href="grid.css">
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 620px) minmax(260px, 1fr); gap: 14px; align-items: start; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; padding: 8px 10px;
+              background: #f4f3f0; border-radius: 8px; margin-bottom: 12px; }
+  .controls .h { font-size: 12px; color: #52514e; text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; }
+  .seg { display: inline-flex; border: 1px solid #e6e5e1; border-radius: 6px; overflow: hidden; background: #fcfcfb; }
+  .seg button { border: 0; background: transparent; color: #52514e; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #0b0b0b; color: #fcfcfb; }
+  #clear { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid #e6e5e1; border-radius: 6px; background: #fcfcfb; cursor: pointer; }
+  #summary .big { font-size: 22px; font-weight: 650; }
+  #summary table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 6px; }
+  #summary td, #summary th { padding: 3px 4px; border-bottom: 1px solid #e6e5e1; text-align: right; }
+  #summary td:first-child, #summary th:first-child { text-align: left; }
+  #ids { font-size: 12px; color: #52514e; word-break: break-word; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Small motorized vehicles on Division St, one bar per 15-minute session</h1>
+  <p class="sub">Columns are time slots, rows are location and weekday/weekend. Each bar is one session, the number on
+    top is the count for that session and the ID is under it. <b style="color:#eb6834">Orange IDs</b> = construction crew
+    working. Hatched cells = no sessions recorded there (not zero).</p>
+
+  <div class="controls">
+    <div><span class="h">Show</span><span class="seg" id="groups">
+      <button data-v="gas" aria-pressed="false"><span class="sw" style="background:#eb6834"></span>Minibike / moped / motorcycle</button>
+      <button data-v="esc" aria-pressed="false"><span class="sw" style="background:#eda100"></span>E-scooter</button>
+      <button data-v="both" aria-pressed="true">Both</button></span></div>
+    <div><span class="h">Count</span><span class="seg" id="count">
+      <button data-v="passes" aria-pressed="true">Passes</button>
+      <button data-v="unique" aria-pressed="false">Unique groups (no repeat laps)</button></span></div>
+  </div>
+
+  <div class="layout">
+    <section class="panel">
+      <p class="hint">Click bars to add or remove sessions from the selection. Click a row label to select that whole row,
+        or a time slot at the top to select that whole column. Hover a bar for details.</p>
+      <svg id="grid"></svg>
+    </section>
+    <section class="panel" id="summary">
+      <h2>Selection</h2>
+      <p class="hint">Totals and averages for the selected sessions, using the current Count setting.</p>
+      <div id="sumbody"></div>
+      <p style="margin:10px 0 0"><button id="clear">Clear selection</button></p>
+    </section>
+  </div>
+  <p class="note">Data: 20 sessions observed by hand, Sept 14-30 2026. A = my balcony inside the closure (13 sessions),
+    B = the Spalding barrier (4), C = Homan outside the closure (3).</p>
+</main>
+<div id="tip"></div>
+<script src="lib/d3.min.js"></script>
+<script src="data.js"></script>
+<script src="grid.js"></script>
+<script>
+  const {sessions} = window.TRAFFIC;
+  const state = {groups: "both", count: "passes", selected: new Set()};
+  // tell the study page (if this is inside it) every time the participant does something
+  const logInteraction = what => { if (window.parent !== window) window.parent.postMessage({type: "interaction", what}, "*"); };
+
+  const tip = d3.select("#tip");
+  function showTip(ev, s) {
+    tip.html(`<b>${s.session_id}</b> · ${s.date} · ${s.start_time}-${s.end_time}<br>${LOCLAB[s.location]}, ${s.day_type}<br>` +
+      `${s.weather}, ${s.temp_f}°F · crew ${s.crew_active === "Y" ? "working" : "not working"}<br>` +
+      `Minibike/moped/motorcycle: <b>${s.gas_passes}</b> passes, <b>${s.gas_unique}</b> unique groups<br>` +
+      `E-scooter: <b>${s.esc_passes}</b>` + (s.notes ? `<br><i>${s.notes}</i>` : "")).style("opacity", 1);
+    const w = tip.node().offsetWidth, h = tip.node().offsetHeight;
+    let x = ev.clientX + 14, y = ev.clientY + 14;
+    if (x + w > innerWidth - 8) x = ev.clientX - w - 14;
+    if (y + h > innerHeight - 8) y = ev.clientY - h - 14;
+    tip.style("left", x + "px").style("top", y + "px");
+  }
+  let hoverLogged = null;
+
+  function seg(id, key) {
+    d3.selectAll(`#${id} button`).on("click", function () {
+      state[key] = this.dataset.v;
+      d3.selectAll(`#${id} button`).attr("aria-pressed", function () { return this.dataset.v === state[key]; });
+      logInteraction(`${key}:${state[key]}`);
+      render();
+    });
+  }
+  seg("groups", "groups"); seg("count", "count");
+  d3.select("#clear").on("click", () => { state.selected.clear(); logInteraction("clear"); render(); });
+
+  function renderSummary() {
+    const sel = sessions.filter(s => state.selected.has(s.session_id));
+    const body = d3.select("#sumbody");
+    if (!sel.length) { body.html(`<p class="hint">Nothing selected yet.</p>`); return; }
+    const groups = state.groups === "both" ? ["gas", "esc"] : [state.groups];
+    const rows = groups.map(g => {
+      const tot = d3.sum(sel, s => sessionValue(s, g, state.count));
+      return `<tr><td><span class="sw" style="background:${COLOR[g]}"></span>${GLABEL[g]}</td>` +
+             `<td>${tot}</td><td>${(tot / sel.length).toFixed(2)}</td></tr>`;
+    }).join("");
+    body.html(`<div class="big">${sel.length} session${sel.length > 1 ? "s" : ""}</div>` +
+      `<div id="ids">${sel.map(s => s.session_id).join(", ")}</div>` +
+      `<table><tr><th>${state.count === "unique" ? "Unique groups" : "Passes"}</th><th>Total</th><th>Per session</th></tr>${rows}</table>`);
+  }
+
+  function render() {
+    drawGrid("#grid", sessions, {
+      groups: state.groups === "both" ? ["gas", "esc"] : [state.groups],
+      count: state.count, selected: state.selected,
+      onBar: s => {
+        state.selected.has(s.session_id) ? state.selected.delete(s.session_id) : state.selected.add(s.session_id);
+        logInteraction("bar:" + s.session_id); render();
+      },
+      onRow: rs => { state.selected = new Set(rs.map(s => s.session_id)); logInteraction("row:" + rs[0].location + rs[0].day_type); render(); },
+      onCol: cs => { state.selected = new Set(cs.map(s => s.session_id)); logInteraction("col:" + cs[0].slot); render(); },
+      onHover: (ev, s) => { showTip(ev, s); if (hoverLogged !== s.session_id) { hoverLogged = s.session_id; logInteraction("hover:" + s.session_id); } },
+      onLeave: () => { tip.style("opacity", 0); hoverLogged = null; },
+    });
+    renderSummary();
+  }
+  render();
+</script>
+</body>
+</html>

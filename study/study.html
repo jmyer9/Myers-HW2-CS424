@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HW3 study</title>
+<style>
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #fff; color: #111; }
+  #top { padding: 10px 16px; border-bottom: 1px solid #ddd; }
+  #q { font-size: 17px; font-weight: 600; max-width: 1100px; }
+  #answer { margin-top: 8px; }
+  #answer label { margin-right: 16px; }
+  #answer input[type=number] { width: 80px; font: inherit; padding: 3px; }
+  button { font: inherit; padding: 5px 14px; margin-right: 8px; cursor: pointer; }
+  #frame { width: 100%; height: 760px; border: 0; display: none; }
+  .screen { padding: 24px; max-width: 900px; }
+  .small { color: #555; font-size: 13px; }
+  textarea { width: 100%; height: 260px; font: 12px monospace; }
+</style>
+</head>
+<body>
+<div id="top"></div>
+<iframe id="frame"></iframe>
+<script src="schedule.js"></script>
+<script>
+// One run of the study for one participant: study.html?pid=P01
+// Everything that gets recorded is in `rows`, and is downloaded as CSV at the end
+// (and kept in localStorage in case the tab gets closed by accident).
+
+const pid = new URLSearchParams(location.search).get("pid");
+const topEl = document.getElementById("top"), frame = document.getElementById("frame");
+const rows = [];
+let interactions = [];
+window.addEventListener("message", ev => { if (ev.data && ev.data.type === "interaction") interactions.push(ev.data.what); });
+
+if (!pid || !PARTICIPANTS[pid]) {
+  topEl.innerHTML = `<div class="screen">Add <code>?pid=P01</code> (or PILOT1, P02, ...) to the URL.</div>`;
+  throw new Error("no pid");
+}
+const groupId = PARTICIPANTS[pid], group = GROUPS[groupId];
+
+// build the list of steps
+const steps = [{kind: "intro"}];
+group.order.forEach((cond, bi) => {
+  const v = cond === "static" ? group.staticV : (group.staticV === "a" ? "b" : "a");
+  steps.push({kind: "block", cond, block: bi + 1});
+  steps.push({kind: "task", cond, block: bi + 1, q: PRACTICE, practice: true});
+  steps.push({kind: "task", cond, block: bi + 1, q: {id: "T1" + v, ...QUESTIONS["T1" + v]}});
+  steps.push({kind: "task", cond, block: bi + 1, q: {id: "T2" + v, ...QUESTIONS["T2" + v]}});
+});
+steps.push({kind: "done"});
+let i = 0;
+const next = () => { i++; show(); };
+
+function show() {
+  const st = steps[i];
+  frame.style.display = "none";
+  if (st.kind === "intro") {
+    topEl.innerHTML = `<div class="screen"><h2>Participant ${pid}</h2>
+      <p>Thanks for helping. You are going to see two versions of a chart about traffic I counted by hand on Division St
+      while it was closed for construction. Each version comes with one practice question and then two real questions.</p>
+      <p>For each question, read it first, then click <b>Start</b>. The chart shows up and the timer starts. Answer as
+      accurately as you can, and as fast as you can while still being accurate. There is a ${TIME_LIMIT_S} second limit per
+      question. You can't go back to a question once you submit it.</p>
+      <p>I can explain what the controls do during the practice question, but I can't help with the real questions.</p>
+      <p class="small">Group ${groupId}: ${group.order.join(" first, then ")}; static version uses variant ${group.staticV}.</p>
+      <button onclick="next()">Begin</button></div>`;
+  } else if (st.kind === "block") {
+    const desc = st.cond === "static"
+      ? "This version shows the same grid three times side by side: one for minibike / moped / motorcycle passes, one for the same vehicles with repeat laps removed, and one for e-scooters. Nothing on it is clickable."
+      : "This version shows one grid with buttons to switch what it shows (vehicle type, and passes vs unique groups). You can click bars, row labels, or time slot labels to select sessions, and the box on the right adds up whatever is selected. Hovering a bar shows details.";
+    topEl.innerHTML = `<div class="screen"><h2>Part ${st.block} of 2: ${st.cond} version</h2><p>${desc}</p>
+      <button onclick="next()">Continue to practice question</button></div>`;
+  } else if (st.kind === "task") {
+    runTask(st);
+  } else {
+    const csv = toCSV(rows);
+    localStorage.setItem("hw3_" + pid, csv);
+    topEl.innerHTML = `<div class="screen"><h2>Done, thank you!</h2>
+      <p class="small">Facilitator: download this file and add its rows to data/results.csv.</p>
+      <button id="dl">Download ${pid}.csv</button><p><textarea readonly>${csv}</textarea></p></div>`;
+    document.getElementById("dl").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
+      a.download = pid + ".csv"; a.click();
+    };
+  }
+}
+
+function answerHTML(q) {
+  if (q.type === "number") return `<input type="number" id="ans" min="0" step="1">`;
+  return q.choices.map(([v, lab]) => `<label><input type="radio" name="ans" value="${v}"> ${lab}</label>`).join("");
+}
+
+function runTask(st) {
+  const q = st.q;
+  topEl.innerHTML = `<div id="q">${st.practice ? "" : "Question: "}${q.text}</div>
+    <div id="answer" style="display:none">${answerHTML(q)} <button id="submit">Submit</button></div>
+    <p><button id="start">Start</button></p>`;
+  document.getElementById("start").onclick = () => {
+    document.getElementById("start").parentNode.remove();
+    frame.src = `../viz/${st.cond}.html?study=1&t=${Date.now()}`;   // fresh page for every question, no leftover state
+    frame.onload = () => {
+      interactions = [];
+      frame.style.display = "block";
+      document.getElementById("answer").style.display = "block";
+      const t0 = performance.now(), startedAt = new Date().toISOString();
+      let finished = false;
+      const timer = setTimeout(() => finish(true), TIME_LIMIT_S * 1000);
+      document.getElementById("submit").onclick = () => finish(false);
+      function finish(timedOut) {
+        if (finished) return;
+        let ans;
+        if (q.type === "number") ans = document.getElementById("ans").value.trim();
+        else { const c = document.querySelector('input[name="ans"]:checked'); ans = c ? c.value : ""; }
+        if (!timedOut && ans === "") { alert("Please answer before submitting."); return; }
+        finished = true; clearTimeout(timer);
+        const secs = timedOut ? TIME_LIMIT_S : (performance.now() - t0) / 1000;
+        frame.style.display = "none";
+        if (st.practice) { next(); return; }
+        const correct = !timedOut && String(ans) === String(q.expected) ? 1 : 0;
+        const hovers = interactions.filter(x => x.startsWith("hover:")).length;
+        const row = {participant_id: pid, group: groupId, block: st.block, condition: st.cond, task: q.task,
+          variant: q.variant, question_id: q.id, answer: timedOut ? "" : ans, expected: q.expected, correct,
+          time_s: secs.toFixed(2), timed_out: timedOut ? 1 : 0, confidence: "",
+          n_clicks: interactions.length - hovers, n_hovers: hovers, interaction_log: interactions.join("|"),
+          started_at: startedAt};
+        askConfidence(row, timedOut);
+      }
+    };
+  };
+}
+
+function askConfidence(row, timedOut) {
+  topEl.innerHTML = `<div class="screen">${timedOut ? "<p><b>Time is up for that one.</b></p>" : ""}
+    <p>How confident are you in your answer?</p>
+    ${[1, 2, 3, 4, 5].map(n => `<label style="margin-right:14px"><input type="radio" name="conf" value="${n}"> ${n}</label>`).join("")}
+    <p class="small">1 = guessing, 5 = completely sure</p><button id="go">Next</button></div>`;
+  document.getElementById("go").onclick = () => {
+    const c = document.querySelector('input[name="conf"]:checked');
+    if (!c) { alert("Pick a number."); return; }
+    row.confidence = c.value; rows.push(row);
+    localStorage.setItem("hw3_" + pid, toCSV(rows));
+    next();
+  };
+}
+
+function toCSV(rs) {
+  if (!rs.length) return "";
+  const cols = Object.keys(rs[0]);
+  const esc = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v;
+  return [cols.join(","), ...rs.map(r => cols.map(c => esc(r[c])).join(","))].join("\n") + "\n";
+}
+
+show();
+</script>
+</body>
+</html>

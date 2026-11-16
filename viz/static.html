@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Division St closure - static version</title>
+<link rel="stylesheet" href="grid.css">
+<style>
+  .multiples .hint { min-height: 38px; }
+  .multiples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Small motorized vehicles on Division St, one bar per 15-minute session</h1>
+  <p class="sub">Same grid three times. Columns are time slots, rows are location and weekday/weekend. Each bar is one
+    session, the number on top is the count for that session and the ID is under it. <b style="color:#eb6834">Orange IDs</b>
+    = construction crew working. Hatched cells = no sessions recorded there (not zero).</p>
+  <div class="multiples">
+    <section class="panel"><h2><span class="sw" style="background:#eb6834"></span>Minibike / moped / motorcycle: passes</h2>
+      <p class="hint">Every time one went by, including the same riders coming back for another lap.</p>
+      <svg id="g1"></svg></section>
+    <section class="panel"><h2><span class="sw" style="background:#eb6834"></span>Minibike / moped / motorcycle: unique groups</h2>
+      <p class="hint">Repeat laps removed, so each rider group counts once per session.</p>
+      <svg id="g2"></svg></section>
+    <section class="panel"><h2><span class="sw" style="background:#eda100"></span>E-scooter riders</h2>
+      <p class="hint">No e-scooter repeat laps were recorded, so passes and unique groups are the same.</p>
+      <svg id="g3"></svg></section>
+  </div>
+  <p class="note">Data: 20 sessions observed by hand, Sept 14-30 2026. A = my balcony inside the closure (13 sessions),
+    B = the Spalding barrier (4), C = Homan outside the closure (3).</p>
+</main>
+<script src="lib/d3.min.js"></script>
+<script src="data.js"></script>
+<script src="grid.js"></script>
+<script>
+  const {sessions} = window.TRAFFIC;
+  drawGrid("#g1", sessions, {groups: ["gas"], count: "passes"});
+  drawGrid("#g2", sessions, {groups: ["gas"], count: "unique"});
+  drawGrid("#g3", sessions, {groups: ["esc"], count: "passes"});
+</script>
+</body>
+</html>

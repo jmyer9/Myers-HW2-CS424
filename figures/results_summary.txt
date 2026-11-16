@@ -1,0 +1,57 @@
+participants: 10   rows: 40   timed out: 1
+started static: 5   started interactive: 5
+
+== by condition (both tasks) ==
+static       accuracy 15/20 = 75%   confidence mean 3.85
+             time all      n=20  mean=43.3  median=31.0  sd=32.4  min=11.7  max=120.0
+             time correct  n=15  mean=36.4  median=25.1  sd=29.1  min=11.7  max=98.5
+interactive  accuracy 18/20 = 90%   confidence mean 4.45
+             time all      n=20  mean=28.8  median=27.6  sd=9.8  min=11.8  max=47.9
+             time correct  n=18  mean=28.3  median=27.6  sd=9.9  min=11.8  max=47.9
+
+== by task x condition ==
+T1 static       acc 9/10 = 90%   time n=10  mean=18.2  median=17.2  sd=5.5  min=11.7  max=27.8   conf 4.60   clicks mean 0.0
+T1 interactive  acc 9/10 = 90%   time n=10  mean=24.0  median=21.8  sd=9.1  min=11.8  max=41.3   conf 4.40   clicks mean 1.9
+T2 static       acc 6/10 = 60%   time n=10  mean=68.4  median=64.1  sd=28.0  min=34.3  max=120.0   conf 3.10   clicks mean 0.0
+T2 interactive  acc 9/10 = 90%   time n=10  mean=33.5  median=32.6  sd=8.4  min=22.9  max=47.9   conf 4.50   clicks mean 3.7
+
+== by question variant x condition (checks the variants were about equally hard) ==
+T1a static       acc 5/5   median time 18.4
+T1a interactive  acc 4/5   median time 22.3
+T1b static       acc 4/5   median time 16.1
+T1b interactive  acc 5/5   median time 21.4
+T2a static       acc 3/5   median time 52.2
+T2a interactive  acc 4/5   median time 38.7
+T2b static       acc 3/5   median time 94.2
+T2b interactive  acc 5/5   median time 28.6
+
+== by block (learning effect) ==
+block 1 static       acc 70%   median time 29.7
+block 1 interactive  acc 90%   median time 31.1
+block 2 static       acc 80%   median time 33.7
+block 2 interactive  acc 90%   median time 25.5
+
+== wrong answers ==
+P01 static       T2a answered 'A' (expected C)
+P02 static       T2b answered '3pm' (expected 9pm)
+P06 interactive  T1a answered '6' (expected 3)
+P06 static       T2b answered 'nan' (expected 9pm) TIMED OUT
+P07 static       T1b answered '5' (expected 2)
+P07 interactive  T2a answered 'A' (expected C)
+P09 static       T2a answered 'same' (expected C)
+
+== paired time difference (interactive - static), seconds ==
+T1: n=10  mean=5.8  median=3.8  sd=6.9  min=-3.7  max=18.5   faster with interactive: 2/10
+T2: n=10  mean=-34.9  median=-25.5  sd=29.3  min=-81.3  max=10.6   faster with interactive: 9/10
+
+== per participant (correct out of 2, total seconds) ==
+P01  static 1/2 71s   interactive 2/2 53s
+P02  static 1/2 78s   interactive 2/2 82s
+P03  static 2/2 46s   interactive 2/2 59s
+P04  static 2/2 60s   interactive 2/2 55s
+P05  static 2/2 94s   interactive 2/2 45s
+P06  static 1/2 148s   interactive 1/2 80s
+P07  static 1/2 114s   interactive 1/2 47s
+P08  static 2/2 52s   interactive 2/2 35s
+P09  static 1/2 92s   interactive 2/2 66s
+P10  static 2/2 113s   interactive 2/2 53s
