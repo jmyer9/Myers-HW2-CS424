@@ -1,0 +1,45 @@
+== F1 minibike/moped/motorcycle per session (passes / unique groups) ==
+A weekday  daytime: n=4  passes/session=0.50  unique/session=0.50  per session=[0, 1, 0, 1]
+A weekday  evening: n=3  passes/session=4.00  unique/session=4.00  per session=[1, 5, 6]
+A weekend  daytime: n=3  passes/session=4.33  unique/session=3.33  per session=[3, 1, 9]
+A weekend  evening: n=3  passes/session=7.00  unique/session=5.33  per session=[4, 10, 7]
+B weekday  daytime: n=1  passes/session=0.00  unique/session=0.00  per session=[0]
+B weekday  evening: n=1  passes/session=1.00  unique/session=1.00  per session=[1]
+B weekend  daytime: n=2  passes/session=2.00  unique/session=1.50  per session=[4, 0]
+C weekday  daytime: n=2  passes/session=0.50  unique/session=0.50  per session=[0, 1]
+C weekend  daytime: n=1  passes/session=0.00  unique/session=0.00  per session=[0]
+by mode and location: {('A', 'minibike'): 34, ('A', 'moped'): 4, ('A', 'motorcycle'): 10, ('B', 'minibike'): 2, ('B', 'motorcycle'): 3, ('C', 'motorcycle'): 1}
+minibike: purpose {'through': 7, 'unclear': 29}  kids present in 19/36  'cut through closure' notes 0
+motorcycle: purpose {'through': 14}  kids present in 0/14  'cut through closure' notes 8
+moped: purpose {'through': 4}  kids present in 0/4  'cut through closure' notes 0
+repeat-lap passes: 9 of 54
+
+== F2 cars and vans: purpose by location ==
+purpose   stops_or_parks  through  unclear
+location                                  
+A                     34       90       32
+B                     16       11       20
+C                     10       55        5
+A: through 90/156 = 58%  90% session-bootstrap 47%-69%  per session [('P1', 1.0), ('S01', 0.6), ('S03', 0.61), ('S06', 0.43), ('S08', 0.4), ('S10', 0.54), ('S12', 0.38), ('S13', 0.5), ('S15', 0.75), ('S16', 0.55), ('S17', 0.69), ('S18', 0.41), ('S19', 0.43)]
+B: through 11/47 = 23%  90% session-bootstrap 17%-33%  per session [('S05', 0.18), ('S07', 0.5), ('S09', 0.27), ('S11', 0.13)]
+C: through 55/70 = 79%  90% session-bootstrap 75%-82%  per session [('S02', 0.71), ('S04', 0.81), ('S14', 0.83)]
+A without the pilot: 68/134 = 51%
+U-turns: 8 cars, all at ['B'], sessions ['S05', 'S07', 'S09', 'S11']
+B sessions barriers/notes: {'S05': {'barriers': 'partial', 'notes': 'overcast to sunny; started 2 min late'}, 'S07': {'barriers': 'open', 'notes': 'barricades pushed onto parkway overnight; overcast'}, 'S09': {'barriers': 'partial', 'notes': 'light rain; started 3 min late'}, 'S11': {'barriers': 'partial', 'notes': 'sun, clouds building; started 1 min late'}}
+
+== F3 pedestrians in the roadway (roadway or both) ==
+A: 91/318 = 29%  90% session-bootstrap 22%-36%  sessions with 0 in roadway: 0/13  per session [('P1', 0.03), ('S01', 0.25), ('S03', 0.32), ('S06', 0.33), ('S08', 0.46), ('S10', 0.29), ('S12', 0.5), ('S13', 0.43), ('S15', 0.07), ('S16', 0.19), ('S17', 0.23), ('S18', 0.26), ('S19', 0.44)]
+B: 25/78 = 32%  90% session-bootstrap 24%-37%  sessions with 0 in roadway: 0/4  per session [('S05', 0.35), ('S07', 0.17), ('S09', 0.29), ('S11', 0.39)]
+C: 0/66 = 0%  90% session-bootstrap 0%-0%  sessions with 0 in roadway: 3/3  per session [('S02', 0.0), ('S04', 0.0), ('S14', 0.0)]
+cars per session by location: {'A': 12.0, 'B': 11.8, 'C': 23.3}
+pedestrians per session by location: {'A': 24.5, 'B': 19.5, 'C': 22.0}
+
+== Unresolved: construction crew ==
+           location day_type   slot    p
+session_id                              
+P1                A  weekday  15:00  0.0
+S09               B  weekday  15:00  0.0
+S10               A  weekday  08:00  1.0
+S12               A  weekday  15:00  0.0
+crew sessions that are weekday daytime: 4/4
+non-crew weekday daytime sessions: ['S02', 'S04', 'S19']

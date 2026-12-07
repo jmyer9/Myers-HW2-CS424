@@ -1,0 +1,660 @@
+event_id,session_id,time,mode,count,direction,path,children_present,purpose,notes,minute,is_empty_minute,is_repeat,repeat_of,mode_group,small_motor,direction_known,in_roadway,flag_u_turn,flag_cut_through,unique_count,location,day_type,slot,crew_active,equipment_count,weather,is_pilot
+1,P1,14:45,pedestrian,1,W,sidewalk,N,through,person with backpack,0,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,15:00,Y,2,sunny,True
+2,P1,14:45,pedestrian,2,W,sidewalk,Y,through,"adult + kid, side bag",0,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,Y,2,sunny,True
+3,P1,14:45,pedestrian,1,E,sidewalk,N,through,person,0,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,15:00,Y,2,sunny,True
+4,P1,14:45,bicycle,1,unknown,roadway,N,through,person on bike,0,False,False,,pedal,False,False,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+5,P1,14:45,car,2,unknown,roadway,N,through,direction not recorded,0,False,False,,car_van,False,False,True,False,False,2,A,weekday,15:00,Y,2,sunny,True
+6,P1,14:46,none,0,,,,,,1,True,False,,none,False,False,False,False,False,0,A,weekday,15:00,Y,2,sunny,True
+7,P1,14:47,car,2,unknown,roadway,N,through,direction not recorded,2,False,False,,car_van,False,False,True,False,False,2,A,weekday,15:00,Y,2,sunny,True
+8,P1,14:47,pedestrian,2,E,sidewalk,N,through,2 people,2,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,Y,2,sunny,True
+9,P1,14:47,pedestrian,2,unknown,sidewalk,Y,through,adult carrying kid on back,2,False,False,,pedestrian,False,False,False,False,False,2,A,weekday,15:00,Y,2,sunny,True
+10,P1,14:48,other,1,unknown,roadway,N,through,"scooter, type unclear (pilot)",3,False,False,,other,False,False,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+11,P1,14:48,pedestrian,3,E,sidewalk,N,through,,3,False,False,,pedestrian,False,True,False,False,False,3,A,weekday,15:00,Y,2,sunny,True
+12,P1,14:48,car,1,unknown,roadway,N,through,direction not recorded,3,False,False,,car_van,False,False,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+13,P1,14:48,pedestrian,1,W,sidewalk,N,through,,3,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,15:00,Y,2,sunny,True
+14,P1,14:48,pedestrian,1,E,sidewalk,N,through,,3,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,15:00,Y,2,sunny,True
+15,P1,14:49,van_truck,1,E,roadway,N,through,van,4,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+16,P1,14:49,bicycle,1,E,roadway,N,through,,4,False,False,,pedal,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+17,P1,14:50,pedestrian,2,W,sidewalk,N,through,,5,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,Y,2,sunny,True
+18,P1,14:50,pedestrian,1,W,roadway,N,unclear,construction worker,5,False,False,,pedestrian,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+19,P1,14:51,car,1,W,roadway,N,through,,6,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+20,P1,14:51,car,1,E,roadway,N,through,,6,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+21,P1,14:52,pedestrian,4,E,sidewalk,Y,through,3 kids + 1 adult,7,False,False,,pedestrian,False,True,False,False,False,4,A,weekday,15:00,Y,2,sunny,True
+22,P1,14:52,pedestrian,1,E,sidewalk,N,through,,7,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,15:00,Y,2,sunny,True
+23,P1,14:52,car,1,W,roadway,N,through,,7,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+24,P1,14:52,pedestrian,3,W,sidewalk,Y,through,2 adults + 1 kid,7,False,False,,pedestrian,False,True,False,False,False,3,A,weekday,15:00,Y,2,sunny,True
+25,P1,14:52,pedestrian,1,E,sidewalk,N,through,second 2:52 block,7,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,15:00,Y,2,sunny,True
+26,P1,14:52,pedestrian,1,W,sidewalk,N,through,second 2:52 block,7,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,15:00,Y,2,sunny,True
+27,P1,14:52,car,2,E,roadway,N,through,second 2:52 block,7,False,False,,car_van,False,True,True,False,False,2,A,weekday,15:00,Y,2,sunny,True
+28,P1,14:53,none,0,,,,,,8,True,False,,none,False,False,False,False,False,0,A,weekday,15:00,Y,2,sunny,True
+29,P1,14:54,none,0,,,,,,9,True,False,,none,False,False,False,False,False,0,A,weekday,15:00,Y,2,sunny,True
+30,P1,14:55,car,2,W,roadway,N,through,,10,False,False,,car_van,False,True,True,False,False,2,A,weekday,15:00,Y,2,sunny,True
+31,P1,14:55,car,1,E,roadway,N,through,,10,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+32,P1,14:55,pedestrian,1,E,sidewalk,N,through,,10,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,15:00,Y,2,sunny,True
+33,P1,14:55,pedestrian,2,W,sidewalk,Y,through,adult + kid,10,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,Y,2,sunny,True
+34,P1,14:56,car,1,W,roadway,N,through,,11,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+35,P1,14:56,pedestrian,2,W,sidewalk,Y,through,adult + kid,11,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,Y,2,sunny,True
+36,P1,14:57,car,1,E,roadway,N,through,,12,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+37,P1,14:57,pedestrian,2,W,sidewalk,N,through,2 adults,12,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,Y,2,sunny,True
+38,P1,14:57,bicycle,1,E,roadway,N,through,,12,False,False,,pedal,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+39,P1,14:57,car,2,E,roadway,N,through,,12,False,False,,car_van,False,True,True,False,False,2,A,weekday,15:00,Y,2,sunny,True
+40,P1,14:57,pedestrian,2,W,sidewalk,Y,through,adult + kid,12,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,Y,2,sunny,True
+41,P1,14:58,car,1,W,roadway,N,through,,13,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+42,P1,14:58,car,1,W,roadway,N,through,separate from previous car,13,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,2,sunny,True
+43,P1,14:59,car,2,E,roadway,N,through,,14,False,False,,car_van,False,True,True,False,False,2,A,weekday,15:00,Y,2,sunny,True
+44,P1,14:59,pedestrian,1,E,sidewalk,N,through,,14,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,15:00,Y,2,sunny,True
+45,S01,21:03,none,0,,,,,no traffic this minute,0,True,False,,none,False,False,False,False,False,0,A,weekday,21:00,N,2,other,False
+46,S01,21:04,pedestrian,2,crossing,sidewalk,N,unclear,,1,False,False,,pedestrian,False,False,False,False,False,2,A,weekday,21:00,N,2,other,False
+47,S01,21:05,pedestrian,2,E,roadway,N,through,,2,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,21:00,N,2,other,False
+48,S01,21:06,e_bike,1,W,sidewalk,N,through,,3,False,False,,pedal,False,True,False,False,False,1,A,weekday,21:00,N,2,other,False
+49,S01,21:07,none,0,,,,,no traffic this minute,4,True,False,,none,False,False,False,False,False,0,A,weekday,21:00,N,2,other,False
+50,S01,21:08,pedestrian,3,W,sidewalk,N,through,,5,False,False,,pedestrian,False,True,False,False,False,3,A,weekday,21:00,N,2,other,False
+51,S01,21:08,car,1,W,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,A,weekday,21:00,N,2,other,False
+52,S01,21:08,pedestrian,2,unknown,sidewalk,N,through,,5,False,False,,pedestrian,False,False,False,False,False,2,A,weekday,21:00,N,2,other,False
+53,S01,21:08,car,1,E,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,A,weekday,21:00,N,2,other,False
+54,S01,21:09,car,1,W,roadway,N,through,,6,False,False,,car_van,False,True,True,False,False,1,A,weekday,21:00,N,2,other,False
+55,S01,21:10,none,0,,,,,no traffic this minute,7,True,False,,none,False,False,False,False,False,0,A,weekday,21:00,N,2,other,False
+56,S01,21:11,none,0,,,,,no traffic this minute,8,True,False,,none,False,False,False,False,False,0,A,weekday,21:00,N,2,other,False
+57,S01,21:12,moped,1,W,roadway,N,through,,9,False,False,,gas_small,True,True,True,False,False,1,A,weekday,21:00,N,2,other,False
+58,S01,21:12,e_bike,1,W,roadway,N,through,"delivery rider, insulated bag",9,False,False,,pedal,False,True,True,False,False,1,A,weekday,21:00,N,2,other,False
+59,S01,21:13,pedestrian,1,E,both,N,through,with backpack,10,False,False,,pedestrian,False,True,True,False,False,1,A,weekday,21:00,N,2,other,False
+60,S01,21:14,van_truck,1,unknown,roadway,N,stops_or_parks,delivery van,11,False,False,,car_van,False,False,True,False,False,1,A,weekday,21:00,N,2,other,False
+61,S01,21:14,e_scooter,2,E,roadway,N,through,2 riders on 1 scooter,11,False,False,,e_scooter,True,True,True,False,False,2,A,weekday,21:00,N,2,other,False
+62,S01,21:15,none,0,,,,,no traffic this minute,12,True,False,,none,False,False,False,False,False,0,A,weekday,21:00,N,2,other,False
+63,S01,21:16,car,1,W,roadway,N,stops_or_parks,,13,False,False,,car_van,False,True,True,False,False,1,A,weekday,21:00,N,2,other,False
+64,S01,21:17,pedestrian,2,E,sidewalk,N,stops_or_parks,,14,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,21:00,N,2,other,False
+65,S02,15:01,car,1,W,roadway,N,stops_or_parks,,0,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+66,S02,15:01,pedestrian,2,E,sidewalk,Y,through,,0,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,15:00,N,0,rain,False
+67,S02,15:01,pedestrian,2,E,sidewalk,Y,through,,0,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,15:00,N,0,rain,False
+68,S02,15:02,pedestrian,2,E,sidewalk,Y,through,,1,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,15:00,N,0,rain,False
+69,S02,15:02,car,1,unknown,roadway,N,through,,1,False,False,,car_van,False,False,True,False,False,1,C,weekday,15:00,N,0,rain,False
+70,S02,15:03,none,0,,,,,no traffic this minute,2,True,False,,none,False,False,False,False,False,0,C,weekday,15:00,N,0,rain,False
+71,S02,15:04,car,1,W,roadway,N,through,,3,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+72,S02,15:04,car,1,W,roadway,N,through,,3,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+73,S02,15:04,car,2,W,roadway,N,through,,3,False,False,,car_van,False,True,True,False,False,2,C,weekday,15:00,N,0,rain,False
+74,S02,15:04,pedestrian,3,E,sidewalk,N,through,stroller,3,False,False,,pedestrian,False,True,False,False,False,3,C,weekday,15:00,N,0,rain,False
+75,S02,15:05,car,1,E,roadway,N,through,,4,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+76,S02,15:05,car,1,E,roadway,N,through,,4,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+77,S02,15:06,car,1,E,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+78,S02,15:06,pedestrian,2,W,sidewalk,N,unclear,,5,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,15:00,N,0,rain,False
+79,S02,15:06,car,1,E,roadway,N,stops_or_parks,,5,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+80,S02,15:06,car,1,W,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+81,S02,15:06,car,1,E,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+82,S02,15:07,pedestrian,2,crossing,sidewalk,Y,stops_or_parks,,6,False,False,,pedestrian,False,False,False,False,False,2,C,weekday,15:00,N,0,rain,False
+83,S02,15:08,pedestrian,4,crossing,sidewalk,N,through,,7,False,False,,pedestrian,False,False,False,False,False,4,C,weekday,15:00,N,0,rain,False
+84,S02,15:09,pedestrian,2,E,sidewalk,N,through,,8,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,15:00,N,0,rain,False
+85,S02,15:09,pedestrian,2,E,sidewalk,Y,through,,8,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,15:00,N,0,rain,False
+86,S02,15:10,car,1,W,roadway,N,through,,9,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+87,S02,15:11,car,1,W,roadway,Y,through,,10,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+88,S02,15:11,pedestrian,2,crossing,sidewalk,N,through,stroller,10,False,False,,pedestrian,False,False,False,False,False,2,C,weekday,15:00,N,0,rain,False
+89,S02,15:12,car,1,E,roadway,Y,through,,11,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+90,S02,15:12,pedestrian,2,E,sidewalk,N,through,,11,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,15:00,N,0,rain,False
+91,S02,15:13,car,1,E,roadway,N,through,,12,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+92,S02,15:13,car,1,W,roadway,N,unclear,,12,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+93,S02,15:13,van_truck,1,E,roadway,N,stops_or_parks,delivery van,12,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+94,S02,15:13,car,1,E,roadway,Y,stops_or_parks,,12,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+95,S02,15:13,car,1,E,roadway,N,stops_or_parks,,12,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+96,S02,15:14,car,1,E,roadway,N,through,,13,False,False,,car_van,False,True,True,False,False,1,C,weekday,15:00,N,0,rain,False
+97,S02,15:15,none,0,,,,,no traffic this minute,14,True,False,,none,False,False,False,False,False,0,C,weekday,15:00,N,0,rain,False
+98,S03,18:30,pedestrian,3,W,sidewalk,N,unclear,,0,False,False,,pedestrian,False,True,False,False,False,3,A,weekday,18:30,N,2,cloudy,False
+99,S03,18:30,e_bike,1,W,roadway,N,through,"delivery rider, insulated bag",0,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+100,S03,18:30,pedestrian,1,W,sidewalk,N,through,with backpack,0,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,18:30,N,2,cloudy,False
+101,S03,18:30,pedestrian,2,E,roadway,N,unclear,,0,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,18:30,N,2,cloudy,False
+102,S03,18:31,car,1,E,roadway,N,stops_or_parks,,1,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+103,S03,18:31,car,1,W,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+104,S03,18:32,pedestrian,1,W,sidewalk,N,through,with backpack,2,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,18:30,N,2,cloudy,False
+105,S03,18:32,pedestrian,1,E,sidewalk,N,through,with dog,2,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,18:30,N,2,cloudy,False
+106,S03,18:32,e_bike,1,W,roadway,N,through,"delivery rider, insulated bag",2,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+107,S03,18:32,car,1,W,roadway,N,through,,2,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+108,S03,18:33,van_truck,1,E,roadway,N,stops_or_parks,,3,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+109,S03,18:34,kick_scooter,1,E,roadway,Y,through,,4,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+110,S03,18:34,pedestrian,2,W,sidewalk,N,through,with dog,4,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,18:30,N,2,cloudy,False
+111,S03,18:34,car,2,E,roadway,N,through,,4,False,False,,car_van,False,True,True,False,False,2,A,weekday,18:30,N,2,cloudy,False
+112,S03,18:34,car,1,E,roadway,N,through,,4,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+113,S03,18:34,pedestrian,1,W,sidewalk,N,through,,4,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,18:30,N,2,cloudy,False
+114,S03,18:35,pedestrian,1,E,sidewalk,N,through,with backpack,5,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,18:30,N,2,cloudy,False
+115,S03,18:35,e_bike,1,E,both,N,through,,5,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+116,S03,18:36,car,1,E,roadway,Y,through,,6,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+117,S03,18:36,bicycle,1,E,roadway,N,through,,6,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+118,S03,18:36,e_bike,1,W,roadway,N,through,Divvy e-bike,6,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+119,S03,18:37,pedestrian,2,crossing,sidewalk,N,through,,7,False,False,,pedestrian,False,False,False,False,False,2,A,weekday,18:30,N,2,cloudy,False
+120,S03,18:37,pedestrian,2,E,roadway,Y,through,,7,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,18:30,N,2,cloudy,False
+121,S03,18:37,car,1,W,roadway,N,stops_or_parks,,7,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+122,S03,18:38,moped,1,W,roadway,N,through,,8,False,False,,gas_small,True,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+123,S03,18:38,car,2,W,roadway,N,through,,8,False,False,,car_van,False,True,True,False,False,2,A,weekday,18:30,N,2,cloudy,False
+124,S03,18:39,pedestrian,1,W,roadway,N,through,with dog,9,False,False,,pedestrian,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+125,S03,18:39,car,1,E,roadway,N,through,,9,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+126,S03,18:40,pedestrian,1,W,sidewalk,N,through,,10,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,18:30,N,2,cloudy,False
+127,S03,18:40,bicycle,1,W,roadway,N,through,,10,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+128,S03,18:41,car,1,E,roadway,Y,unclear,,11,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+129,S03,18:41,car,1,W,roadway,N,stops_or_parks,,11,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+130,S03,18:42,pedestrian,2,E,sidewalk,N,through,,12,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,18:30,N,2,cloudy,False
+131,S03,18:42,car,1,E,roadway,N,unclear,,12,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+132,S03,18:42,pedestrian,2,E,roadway,Y,through,with backpack,12,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,18:30,N,2,cloudy,False
+133,S03,18:43,car,1,E,roadway,N,through,,13,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+134,S03,18:43,pedestrian,1,W,roadway,N,through,,13,False,False,,pedestrian,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+135,S03,18:43,car,1,unknown,roadway,N,stops_or_parks,,13,False,False,,car_van,False,False,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+136,S03,18:43,pedestrian,1,W,sidewalk,N,through,stroller,13,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,18:30,N,2,cloudy,False
+137,S03,18:43,minibike,4,W,roadway,Y,unclear,no helmets,13,False,False,,gas_small,True,True,True,False,False,4,A,weekday,18:30,N,2,cloudy,False
+138,S03,18:44,car,1,E,roadway,N,through,,14,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,2,cloudy,False
+139,S03,18:44,pedestrian,1,W,sidewalk,N,through,with dog,14,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,18:30,N,2,cloudy,False
+140,S04,8:00,pedestrian,2,E,sidewalk,Y,unclear,,0,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,08:00,N,0,cloudy,False
+141,S04,8:00,car,1,W,roadway,N,through,,0,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+142,S04,8:00,e_scooter,1,W,sidewalk,N,through,personal scooter,0,False,False,,e_scooter,True,True,False,False,False,1,C,weekday,08:00,N,0,cloudy,False
+143,S04,8:01,car,1,W,roadway,Y,stops_or_parks,,1,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+144,S04,8:01,car,1,W,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+145,S04,8:01,car,2,E,roadway,Y,through,,1,False,False,,car_van,False,True,True,False,False,2,C,weekday,08:00,N,0,cloudy,False
+146,S04,8:02,car,1,W,roadway,N,through,,2,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+147,S04,8:02,pedestrian,2,W,sidewalk,Y,through,,2,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,08:00,N,0,cloudy,False
+148,S04,8:02,e_scooter,2,W,both,N,through,personal scooter,2,False,False,,e_scooter,True,True,True,False,False,2,C,weekday,08:00,N,0,cloudy,False
+149,S04,8:02,pedestrian,2,E,sidewalk,Y,through,,2,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,08:00,N,0,cloudy,False
+150,S04,8:03,car,1,E,roadway,N,through,,3,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+151,S04,8:03,car,1,W,roadway,N,through,,3,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+152,S04,8:03,van_truck,1,W,roadway,N,stops_or_parks,,3,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+153,S04,8:04,motorcycle,1,E,roadway,N,through,,4,False,False,,gas_small,True,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+154,S04,8:04,car,1,W,roadway,N,through,,4,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+155,S04,8:04,e_scooter,1,W,roadway,N,through,shared scooter,4,False,False,,e_scooter,True,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+156,S04,8:04,car,1,W,roadway,N,through,,4,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+157,S04,8:04,pedestrian,2,W,sidewalk,N,through,stroller,4,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,08:00,N,0,cloudy,False
+158,S04,8:04,pedestrian,1,W,sidewalk,N,unclear,,4,False,False,,pedestrian,False,True,False,False,False,1,C,weekday,08:00,N,0,cloudy,False
+159,S04,8:05,none,0,,,,,no traffic this minute,5,True,False,,none,False,False,False,False,False,0,C,weekday,08:00,N,0,cloudy,False
+160,S04,8:06,pedestrian,2,E,sidewalk,N,stops_or_parks,stroller,6,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,08:00,N,0,cloudy,False
+161,S04,8:06,kick_scooter,1,W,sidewalk,N,through,,6,False,False,,pedal,False,True,False,False,False,1,C,weekday,08:00,N,0,cloudy,False
+162,S04,8:07,car,1,E,roadway,N,through,,7,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+163,S04,8:07,e_scooter,1,E,roadway,N,through,shared scooter,7,False,False,,e_scooter,True,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+164,S04,8:07,car,1,W,roadway,N,stops_or_parks,,7,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+165,S04,8:07,car,1,W,roadway,N,through,,7,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+166,S04,8:07,car,1,E,roadway,N,unclear,,7,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+167,S04,8:08,car,1,E,roadway,N,through,,8,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+168,S04,8:08,car,1,E,roadway,Y,through,,8,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+169,S04,8:09,car,1,E,roadway,Y,through,,9,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+170,S04,8:09,car,1,W,roadway,N,through,,9,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+171,S04,8:10,pedestrian,1,W,sidewalk,N,through,,10,False,False,,pedestrian,False,True,False,False,False,1,C,weekday,08:00,N,0,cloudy,False
+172,S04,8:10,pedestrian,2,W,sidewalk,Y,unclear,with backpack,10,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,08:00,N,0,cloudy,False
+173,S04,8:10,pedestrian,2,E,sidewalk,N,through,,10,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,08:00,N,0,cloudy,False
+174,S04,8:11,car,1,unknown,roadway,N,through,,11,False,False,,car_van,False,False,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+175,S04,8:11,car,2,W,roadway,N,through,,11,False,False,,car_van,False,True,True,False,False,2,C,weekday,08:00,N,0,cloudy,False
+176,S04,8:11,car,1,E,roadway,N,through,,11,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+177,S04,8:11,car,1,E,roadway,N,through,,11,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+178,S04,8:12,car,1,E,roadway,N,through,,12,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+179,S04,8:12,car,1,E,roadway,N,through,,12,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+180,S04,8:12,car,1,W,roadway,N,through,,12,False,False,,car_van,False,True,True,False,False,1,C,weekday,08:00,N,0,cloudy,False
+181,S04,8:12,pedestrian,2,crossing,sidewalk,Y,through,with backpack,12,False,False,,pedestrian,False,False,False,False,False,2,C,weekday,08:00,N,0,cloudy,False
+182,S04,8:13,pedestrian,2,W,sidewalk,Y,through,stroller,13,False,False,,pedestrian,False,True,False,False,False,2,C,weekday,08:00,N,0,cloudy,False
+183,S04,8:13,pedestrian,1,E,sidewalk,N,through,with dog,13,False,False,,pedestrian,False,True,False,False,False,1,C,weekday,08:00,N,0,cloudy,False
+184,S04,8:13,car,2,W,roadway,N,stops_or_parks,,13,False,False,,car_van,False,True,True,False,False,2,C,weekday,08:00,N,0,cloudy,False
+185,S04,8:14,car,2,E,roadway,N,through,,14,False,False,,car_van,False,True,True,False,False,2,C,weekday,08:00,N,0,cloudy,False
+186,S05,15:02,motorcycle,2,E,roadway,N,through,cut through closure,0,False,False,,gas_small,True,True,True,False,True,2,B,weekend,15:00,N,1,cloudy,False
+187,S05,15:03,pedestrian,3,E,sidewalk,N,through,,1,False,False,,pedestrian,False,True,False,False,False,3,B,weekend,15:00,N,1,cloudy,False
+188,S05,15:03,pedestrian,2,E,sidewalk,Y,through,stroller,1,False,False,,pedestrian,False,True,False,False,False,2,B,weekend,15:00,N,1,cloudy,False
+189,S05,15:04,car,1,E,roadway,Y,through,,2,False,False,,car_van,False,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+190,S05,15:05,e_scooter,1,E,both,Y,through,students after school,3,False,False,,e_scooter,True,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+191,S05,15:05,car,1,W,roadway,N,unclear,,3,False,False,,car_van,False,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+192,S05,15:06,car,1,W,roadway,N,unclear,U-turn at barrier,4,False,False,,car_van,False,True,True,True,False,1,B,weekend,15:00,N,1,cloudy,False
+193,S05,15:06,pedestrian,5,W,sidewalk,Y,through,,4,False,False,,pedestrian,False,True,False,False,False,5,B,weekend,15:00,N,1,cloudy,False
+194,S05,15:07,car,1,unknown,roadway,N,unclear,,5,False,False,,car_van,False,False,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+195,S05,15:07,e_bike,1,E,roadway,Y,through,teen rider,5,False,False,,pedal,False,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+196,S05,15:07,bicycle,1,E,roadway,N,through,,5,False,False,,pedal,False,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+197,S05,15:08,pedestrian,1,W,roadway,N,through,,6,False,False,,pedestrian,False,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+198,S05,15:08,pedestrian,2,E,both,N,through,stroller,6,False,False,,pedestrian,False,True,True,False,False,2,B,weekend,15:00,N,1,cloudy,False
+199,S05,15:08,car,1,E,roadway,Y,through,,6,False,False,,car_van,False,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+200,S05,15:08,pedestrian,2,W,roadway,N,through,,6,False,False,,pedestrian,False,True,True,False,False,2,B,weekend,15:00,N,1,cloudy,False
+201,S05,15:09,car,1,E,roadway,N,unclear,U-turn at barrier,7,False,False,,car_van,False,True,True,True,False,1,B,weekend,15:00,N,1,cloudy,False
+202,S05,15:09,car,1,E,roadway,N,unclear,U-turn at barrier,7,False,False,,car_van,False,True,True,True,False,1,B,weekend,15:00,N,1,cloudy,False
+203,S05,15:09,kick_scooter,1,W,roadway,N,through,,7,False,False,,pedal,False,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+204,S05,15:09,pedestrian,2,E,both,N,through,,7,False,False,,pedestrian,False,True,True,False,False,2,B,weekend,15:00,N,1,cloudy,False
+205,S05,15:09,pedestrian,1,W,sidewalk,N,through,with backpack,7,False,False,,pedestrian,False,True,False,False,False,1,B,weekend,15:00,N,1,cloudy,False
+206,S05,15:09,pedestrian,1,W,sidewalk,N,through,,7,False,False,,pedestrian,False,True,False,False,False,1,B,weekend,15:00,N,1,cloudy,False
+207,S05,15:10,car,2,W,roadway,N,stops_or_parks,,8,False,False,,car_van,False,True,True,False,False,2,B,weekend,15:00,N,1,cloudy,False
+208,S05,15:10,pedestrian,1,E,roadway,N,unclear,,8,False,False,,pedestrian,False,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+209,S05,15:11,pedestrian,1,unknown,sidewalk,N,through,,9,False,False,,pedestrian,False,False,False,False,False,1,B,weekend,15:00,N,1,cloudy,False
+210,S05,15:11,pedestrian,1,W,sidewalk,N,through,,9,False,False,,pedestrian,False,True,False,False,False,1,B,weekend,15:00,N,1,cloudy,False
+211,S05,15:11,pedestrian,1,E,sidewalk,N,through,stroller,9,False,False,,pedestrian,False,True,False,False,False,1,B,weekend,15:00,N,1,cloudy,False
+212,S05,15:11,pedestrian,4,W,sidewalk,N,through,,9,False,False,,pedestrian,False,True,False,False,False,4,B,weekend,15:00,N,1,cloudy,False
+213,S05,15:12,minibike,1,E,roadway,N,unclear,wheelies down the block,10,False,False,,gas_small,True,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+214,S05,15:13,none,0,,,,,no traffic this minute,11,True,False,,none,False,False,False,False,False,0,B,weekend,15:00,N,1,cloudy,False
+215,S05,15:14,pedestrian,1,W,sidewalk,N,through,,12,False,False,,pedestrian,False,True,False,False,False,1,B,weekend,15:00,N,1,cloudy,False
+216,S05,15:15,bicycle,1,E,roadway,N,through,,13,False,False,,pedal,False,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+217,S05,15:15,car,1,E,roadway,N,stops_or_parks,,13,False,False,,car_van,False,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+218,S05,15:16,minibike,1,W,roadway,N,unclear,"same group as 15:12, riding laps",14,False,True,15:12,gas_small,True,True,True,False,False,0,B,weekend,15:00,N,1,cloudy,False
+219,S05,15:16,pedestrian,3,E,both,Y,through,,14,False,False,,pedestrian,False,True,True,False,False,3,B,weekend,15:00,N,1,cloudy,False
+220,S05,15:16,car,1,E,roadway,N,stops_or_parks,,14,False,False,,car_van,False,True,True,False,False,1,B,weekend,15:00,N,1,cloudy,False
+221,S06,18:31,e_bike,1,E,both,N,through,,0,False,False,,pedal,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+222,S06,18:31,e_scooter,2,W,sidewalk,N,through,2 riders on 1 scooter,0,False,False,,e_scooter,True,True,False,False,False,2,A,weekend,18:30,N,2,cloudy,False
+223,S06,18:31,pedestrian,3,W,roadway,N,through,,0,False,False,,pedestrian,False,True,True,False,False,3,A,weekend,18:30,N,2,cloudy,False
+224,S06,18:31,pedestrian,1,W,sidewalk,N,through,,0,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,18:30,N,2,cloudy,False
+225,S06,18:32,car,1,E,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+226,S06,18:33,none,0,,,,,no traffic this minute,2,True,False,,none,False,False,False,False,False,0,A,weekend,18:30,N,2,cloudy,False
+227,S06,18:34,none,0,,,,,no traffic this minute,3,True,False,,none,False,False,False,False,False,0,A,weekend,18:30,N,2,cloudy,False
+228,S06,18:35,e_scooter,2,W,roadway,N,through,shared scooter,4,False,False,,e_scooter,True,True,True,False,False,2,A,weekend,18:30,N,2,cloudy,False
+229,S06,18:35,e_bike,1,W,both,N,through,"delivery rider, insulated bag",4,False,False,,pedal,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+230,S06,18:35,e_scooter,1,W,roadway,N,through,,4,False,False,,e_scooter,True,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+231,S06,18:36,pedestrian,1,W,sidewalk,N,through,stroller,5,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,18:30,N,2,cloudy,False
+232,S06,18:36,e_scooter,1,W,roadway,N,through,shared scooter,5,False,False,,e_scooter,True,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+233,S06,18:36,car,1,E,roadway,N,unclear,,5,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+234,S06,18:36,car,1,W,roadway,Y,through,,5,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+235,S06,18:36,car,2,W,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,2,A,weekend,18:30,N,2,cloudy,False
+236,S06,18:37,minibike,2,E,roadway,Y,unclear,"pit bikes, riding in closed street",6,False,False,,gas_small,True,True,True,False,False,2,A,weekend,18:30,N,2,cloudy,False
+237,S06,18:37,car,1,W,roadway,N,unclear,,6,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+238,S06,18:37,car,1,E,roadway,N,unclear,,6,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+239,S06,18:38,e_bike,1,E,roadway,N,through,"delivery rider, insulated bag",7,False,False,,pedal,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+240,S06,18:38,car,1,E,roadway,N,unclear,,7,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+241,S06,18:38,pedestrian,1,W,sidewalk,N,through,,7,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,18:30,N,2,cloudy,False
+242,S06,18:38,pedestrian,5,E,sidewalk,N,through,,7,False,False,,pedestrian,False,True,False,False,False,5,A,weekend,18:30,N,2,cloudy,False
+243,S06,18:38,car,1,W,roadway,N,through,,7,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+244,S06,18:39,minibike,1,E,roadway,N,through,"no plates, loud",8,False,False,,gas_small,True,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+245,S06,18:40,pedestrian,3,W,sidewalk,N,through,,9,False,False,,pedestrian,False,True,False,False,False,3,A,weekend,18:30,N,2,cloudy,False
+246,S06,18:41,e_bike,1,E,roadway,N,stops_or_parks,"delivery rider, insulated bag",10,False,False,,pedal,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+247,S06,18:41,pedestrian,2,crossing,both,N,through,,10,False,False,,pedestrian,False,False,True,False,False,2,A,weekend,18:30,N,2,cloudy,False
+248,S06,18:41,car,1,W,roadway,N,stops_or_parks,,10,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+249,S06,18:42,bicycle,1,W,roadway,Y,through,,11,False,False,,pedal,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+250,S06,18:42,e_scooter,2,E,roadway,N,through,2 riders on 1 scooter,11,False,False,,e_scooter,True,True,True,False,False,2,A,weekend,18:30,N,2,cloudy,False
+251,S06,18:42,car,2,E,roadway,N,unclear,,11,False,False,,car_van,False,True,True,False,False,2,A,weekend,18:30,N,2,cloudy,False
+252,S06,18:42,minibike,1,W,roadway,N,unclear,"same group as 18:39, riding laps",11,False,True,18:39,gas_small,True,True,True,False,False,0,A,weekend,18:30,N,2,cloudy,False
+253,S06,18:43,none,0,,,,,no traffic this minute,12,True,False,,none,False,False,False,False,False,0,A,weekend,18:30,N,2,cloudy,False
+254,S06,18:44,pedestrian,1,E,sidewalk,N,through,with dog,13,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,18:30,N,2,cloudy,False
+255,S06,18:44,pedestrian,2,E,roadway,N,through,stroller,13,False,False,,pedestrian,False,True,True,False,False,2,A,weekend,18:30,N,2,cloudy,False
+256,S06,18:44,car,1,E,roadway,N,stops_or_parks,,13,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+257,S06,18:44,car,1,W,roadway,N,through,,13,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,2,cloudy,False
+258,S06,18:45,pedestrian,2,E,sidewalk,Y,through,,14,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,18:30,N,2,cloudy,False
+259,S07,8:00,none,0,,,,,no traffic this minute,0,True,False,,none,False,False,False,False,False,0,B,weekend,08:00,N,1,cloudy,False
+260,S07,8:01,pedestrian,5,E,sidewalk,N,through,,1,False,False,,pedestrian,False,True,False,False,False,5,B,weekend,08:00,N,1,cloudy,False
+261,S07,8:02,pedestrian,2,W,sidewalk,Y,stops_or_parks,,2,False,False,,pedestrian,False,True,False,False,False,2,B,weekend,08:00,N,1,cloudy,False
+262,S07,8:03,pedestrian,1,W,both,N,through,with dog,3,False,False,,pedestrian,False,True,True,False,False,1,B,weekend,08:00,N,1,cloudy,False
+263,S07,8:04,pedestrian,2,E,sidewalk,Y,through,,4,False,False,,pedestrian,False,True,False,False,False,2,B,weekend,08:00,N,1,cloudy,False
+264,S07,8:05,car,1,E,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,B,weekend,08:00,N,1,cloudy,False
+265,S07,8:06,van_truck,1,E,roadway,N,stops_or_parks,garbage truck,6,False,False,,car_van,False,True,True,False,False,1,B,weekend,08:00,N,1,cloudy,False
+266,S07,8:06,pedestrian,1,W,sidewalk,N,through,stroller,6,False,False,,pedestrian,False,True,False,False,False,1,B,weekend,08:00,N,1,cloudy,False
+267,S07,8:07,none,0,,,,,no traffic this minute,7,True,False,,none,False,False,False,False,False,0,B,weekend,08:00,N,1,cloudy,False
+268,S07,8:08,car,1,W,roadway,N,through,,8,False,False,,car_van,False,True,True,False,False,1,B,weekend,08:00,N,1,cloudy,False
+269,S07,8:09,pedestrian,1,crossing,both,N,through,,9,False,False,,pedestrian,False,False,True,False,False,1,B,weekend,08:00,N,1,cloudy,False
+270,S07,8:10,none,0,,,,,no traffic this minute,10,True,False,,none,False,False,False,False,False,0,B,weekend,08:00,N,1,cloudy,False
+271,S07,8:11,car,1,unknown,roadway,N,unclear,U-turn at barrier,11,False,False,,car_van,False,False,True,True,False,1,B,weekend,08:00,N,1,cloudy,False
+272,S07,8:12,car,1,E,roadway,N,stops_or_parks,,12,False,False,,car_van,False,True,True,False,False,1,B,weekend,08:00,N,1,cloudy,False
+273,S07,8:13,car,1,E,roadway,N,through,,13,False,False,,car_van,False,True,True,False,False,1,B,weekend,08:00,N,1,cloudy,False
+274,S07,8:14,none,0,,,,,no traffic this minute,14,True,False,,none,False,False,False,False,False,0,B,weekend,08:00,N,1,cloudy,False
+275,S08,15:00,pedestrian,2,E,sidewalk,Y,through,,0,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,15:00,N,2,cloudy,False
+276,S08,15:00,pedestrian,2,E,sidewalk,N,through,,0,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,15:00,N,2,cloudy,False
+277,S08,15:01,car,1,W,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+278,S08,15:01,motorcycle,1,E,roadway,N,through,cut through closure,1,False,False,,gas_small,True,True,True,False,True,1,A,weekend,15:00,N,2,cloudy,False
+279,S08,15:02,bicycle,1,W,roadway,N,through,,2,False,False,,pedal,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+280,S08,15:03,car,1,E,roadway,N,stops_or_parks,,3,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+281,S08,15:03,car,1,E,roadway,N,stops_or_parks,,3,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+282,S08,15:03,pedestrian,3,E,sidewalk,N,stops_or_parks,,3,False,False,,pedestrian,False,True,False,False,False,3,A,weekend,15:00,N,2,cloudy,False
+283,S08,15:04,e_bike,1,E,roadway,N,through,,4,False,False,,pedal,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+284,S08,15:05,pedestrian,1,E,roadway,N,stops_or_parks,stroller,5,False,False,,pedestrian,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+285,S08,15:06,car,1,E,roadway,N,unclear,,6,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+286,S08,15:06,e_bike,1,E,roadway,N,through,,6,False,False,,pedal,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+287,S08,15:06,pedestrian,1,W,sidewalk,N,stops_or_parks,,6,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,15:00,N,2,cloudy,False
+288,S08,15:07,car,1,W,roadway,N,stops_or_parks,,7,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+289,S08,15:07,car,1,W,roadway,N,stops_or_parks,,7,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+290,S08,15:08,pedestrian,1,E,sidewalk,N,through,,8,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,15:00,N,2,cloudy,False
+291,S08,15:08,pedestrian,3,W,sidewalk,N,through,,8,False,False,,pedestrian,False,True,False,False,False,3,A,weekend,15:00,N,2,cloudy,False
+292,S08,15:08,motorcycle,2,W,roadway,N,through,cut through closure,8,False,False,,gas_small,True,True,True,False,True,2,A,weekend,15:00,N,2,cloudy,False
+293,S08,15:09,pedestrian,1,W,both,N,through,,9,False,False,,pedestrian,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+294,S08,15:10,pedestrian,4,W,roadway,Y,through,stroller,10,False,False,,pedestrian,False,True,True,False,False,4,A,weekend,15:00,N,2,cloudy,False
+295,S08,15:10,car,1,W,roadway,N,through,,10,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+296,S08,15:10,e_scooter,1,W,sidewalk,Y,through,students after school,10,False,False,,e_scooter,True,True,False,False,False,1,A,weekend,15:00,N,2,cloudy,False
+297,S08,15:11,car,1,W,roadway,N,through,,11,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+298,S08,15:11,e_scooter,1,E,roadway,N,through,shared scooter,11,False,False,,e_scooter,True,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+299,S08,15:11,car,1,W,roadway,N,unclear,,11,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+300,S08,15:11,pedestrian,1,W,sidewalk,N,through,,11,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,15:00,N,2,cloudy,False
+301,S08,15:12,pedestrian,2,W,roadway,Y,through,,12,False,False,,pedestrian,False,True,True,False,False,2,A,weekend,15:00,N,2,cloudy,False
+302,S08,15:12,pedestrian,1,E,roadway,N,through,stroller,12,False,False,,pedestrian,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+303,S08,15:12,pedestrian,2,W,roadway,N,through,,12,False,False,,pedestrian,False,True,True,False,False,2,A,weekend,15:00,N,2,cloudy,False
+304,S08,15:13,none,0,,,,,no traffic this minute,13,True,False,,none,False,False,False,False,False,0,A,weekend,15:00,N,2,cloudy,False
+305,S08,15:14,car,1,E,roadway,N,through,,14,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+306,S08,15:14,bicycle,1,W,roadway,Y,through,,14,False,False,,pedal,False,True,True,False,False,1,A,weekend,15:00,N,2,cloudy,False
+307,S09,15:03,construction_vehicle,1,E,roadway,N,stops_or_parks,excavator repositioning,0,False,False,,construction,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+308,S09,15:04,pedestrian,1,E,sidewalk,N,through,,1,False,False,,pedestrian,False,True,False,False,False,1,B,weekday,15:00,Y,2,rain,False
+309,S09,15:04,car,1,W,roadway,N,stops_or_parks,,1,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+310,S09,15:04,pedestrian,1,W,sidewalk,N,through,,1,False,False,,pedestrian,False,True,False,False,False,1,B,weekday,15:00,Y,2,rain,False
+311,S09,15:05,pedestrian,2,W,roadway,Y,through,with dog,2,False,False,,pedestrian,False,True,True,False,False,2,B,weekday,15:00,Y,2,rain,False
+312,S09,15:05,pedestrian,2,E,both,Y,through,,2,False,False,,pedestrian,False,True,True,False,False,2,B,weekday,15:00,Y,2,rain,False
+313,S09,15:06,car,1,E,roadway,N,unclear,,3,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+314,S09,15:06,construction_vehicle,1,W,roadway,N,stops_or_parks,excavator repositioning,3,False,False,,construction,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+315,S09,15:06,car,1,W,roadway,N,unclear,U-turn at barrier,3,False,False,,car_van,False,True,True,True,False,1,B,weekday,15:00,Y,2,rain,False
+316,S09,15:07,none,0,,,,,no traffic this minute,4,True,False,,none,False,False,False,False,False,0,B,weekday,15:00,Y,2,rain,False
+317,S09,15:08,construction_vehicle,1,E,roadway,N,stops_or_parks,excavator repositioning,5,False,False,,construction,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+318,S09,15:09,pedestrian,1,W,sidewalk,N,through,,6,False,False,,pedestrian,False,True,False,False,False,1,B,weekday,15:00,Y,2,rain,False
+319,S09,15:09,car,1,W,roadway,N,unclear,,6,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+320,S09,15:09,pedestrian,1,E,roadway,N,through,,6,False,False,,pedestrian,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+321,S09,15:10,car,1,E,roadway,N,stops_or_parks,,7,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+322,S09,15:10,pedestrian,2,E,sidewalk,Y,through,,7,False,False,,pedestrian,False,True,False,False,False,2,B,weekday,15:00,Y,2,rain,False
+323,S09,15:10,bicycle,1,W,roadway,N,through,,7,False,False,,pedal,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+324,S09,15:10,car,1,E,roadway,N,unclear,U-turn at barrier,7,False,False,,car_van,False,True,True,True,False,1,B,weekday,15:00,Y,2,rain,False
+325,S09,15:11,pedestrian,2,E,sidewalk,Y,unclear,stroller,8,False,False,,pedestrian,False,True,False,False,False,2,B,weekday,15:00,Y,2,rain,False
+326,S09,15:12,car,1,unknown,roadway,N,stops_or_parks,,9,False,False,,car_van,False,False,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+327,S09,15:12,car,1,E,roadway,N,unclear,,9,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+328,S09,15:12,car,1,W,roadway,N,through,,9,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+329,S09,15:13,pedestrian,2,crossing,sidewalk,Y,through,with dog,10,False,False,,pedestrian,False,False,False,False,False,2,B,weekday,15:00,Y,2,rain,False
+330,S09,15:13,pedestrian,2,W,sidewalk,Y,through,,10,False,False,,pedestrian,False,True,False,False,False,2,B,weekday,15:00,Y,2,rain,False
+331,S09,15:13,car,1,E,roadway,N,unclear,,10,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+332,S09,15:13,car,1,E,roadway,N,through,,10,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+333,S09,15:14,car,1,W,roadway,N,unclear,,11,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+334,S09,15:15,car,1,E,roadway,N,unclear,,12,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+335,S09,15:15,car,1,W,roadway,N,through,,12,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+336,S09,15:16,pedestrian,1,E,sidewalk,N,through,with dog,13,False,False,,pedestrian,False,True,False,False,False,1,B,weekday,15:00,Y,2,rain,False
+337,S09,15:16,car,1,E,roadway,N,through,,13,False,False,,car_van,False,True,True,False,False,1,B,weekday,15:00,Y,2,rain,False
+338,S09,15:17,none,0,,,,,no traffic this minute,14,True,False,,none,False,False,False,False,False,0,B,weekday,15:00,Y,2,rain,False
+339,S10,8:00,pedestrian,2,W,sidewalk,Y,through,with backpack,0,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,08:00,Y,3,cloudy,False
+340,S10,8:00,pedestrian,2,W,sidewalk,Y,through,,0,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,08:00,Y,3,cloudy,False
+341,S10,8:00,car,1,E,roadway,N,through,,0,False,False,,car_van,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+342,S10,8:01,car,1,W,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+343,S10,8:01,car,1,W,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+344,S10,8:01,construction_vehicle,1,W,roadway,N,through,excavator repositioning,1,False,False,,construction,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+345,S10,8:01,e_scooter,1,E,roadway,N,through,shared scooter,1,False,False,,e_scooter,True,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+346,S10,8:01,car,1,W,roadway,N,unclear,,1,False,False,,car_van,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+347,S10,8:01,motorcycle,1,W,roadway,N,through,loud exhaust,1,False,False,,gas_small,True,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+348,S10,8:01,car,1,E,roadway,Y,through,,1,False,False,,car_van,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+349,S10,8:01,car,1,E,roadway,N,stops_or_parks,,1,False,False,,car_van,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+350,S10,8:02,none,0,,,,,no traffic this minute,2,True,False,,none,False,False,False,False,False,0,A,weekday,08:00,Y,3,cloudy,False
+351,S10,8:03,bicycle,1,E,both,N,through,,3,False,False,,pedal,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+352,S10,8:03,pedestrian,2,W,roadway,Y,through,,3,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,08:00,Y,3,cloudy,False
+353,S10,8:04,pedestrian,5,E,sidewalk,Y,through,,4,False,False,,pedestrian,False,True,False,False,False,5,A,weekday,08:00,Y,3,cloudy,False
+354,S10,8:05,car,1,unknown,roadway,N,stops_or_parks,,5,False,False,,car_van,False,False,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+355,S10,8:06,car,1,unknown,roadway,Y,through,,6,False,False,,car_van,False,False,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+356,S10,8:07,e_bike,1,W,roadway,N,through,commuter,7,False,False,,pedal,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+357,S10,8:07,car,1,W,roadway,N,unclear,,7,False,False,,car_van,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+358,S10,8:07,pedestrian,2,W,sidewalk,Y,through,with dog,7,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,08:00,Y,3,cloudy,False
+359,S10,8:07,pedestrian,2,E,sidewalk,N,through,,7,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,08:00,Y,3,cloudy,False
+360,S10,8:07,car,1,W,roadway,N,through,,7,False,False,,car_van,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+361,S10,8:08,car,1,E,roadway,N,through,,8,False,False,,car_van,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+362,S10,8:09,pedestrian,2,W,both,Y,through,,9,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,08:00,Y,3,cloudy,False
+363,S10,8:10,pedestrian,2,E,sidewalk,Y,through,,10,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,08:00,Y,3,cloudy,False
+364,S10,8:10,pedestrian,2,W,roadway,Y,through,,10,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,08:00,Y,3,cloudy,False
+365,S10,8:10,car,1,E,roadway,N,stops_or_parks,,10,False,False,,car_van,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+366,S10,8:11,car,1,E,roadway,N,unclear,,11,False,False,,car_van,False,True,True,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+367,S10,8:12,pedestrian,3,E,sidewalk,N,through,,12,False,False,,pedestrian,False,True,False,False,False,3,A,weekday,08:00,Y,3,cloudy,False
+368,S10,8:12,pedestrian,1,crossing,sidewalk,N,through,with dog,12,False,False,,pedestrian,False,False,False,False,False,1,A,weekday,08:00,Y,3,cloudy,False
+369,S10,8:13,pedestrian,2,E,sidewalk,Y,through,,13,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,08:00,Y,3,cloudy,False
+370,S10,8:13,pedestrian,4,W,roadway,Y,through,,13,False,False,,pedestrian,False,True,True,False,False,4,A,weekday,08:00,Y,3,cloudy,False
+371,S10,8:13,pedestrian,4,W,sidewalk,Y,through,with backpack,13,False,False,,pedestrian,False,True,False,False,False,4,A,weekday,08:00,Y,3,cloudy,False
+372,S10,8:14,none,0,,,,,no traffic this minute,14,True,False,,none,False,False,False,False,False,0,A,weekday,08:00,Y,3,cloudy,False
+373,S11,18:31,none,0,,,,,no traffic this minute,0,True,False,,none,False,False,False,False,False,0,B,weekday,18:30,N,2,sunny,False
+374,S11,18:32,car,1,E,roadway,N,stops_or_parks,,1,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+375,S11,18:32,car,1,W,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+376,S11,18:32,bicycle,1,W,roadway,N,through,,1,False,False,,pedal,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+377,S11,18:33,car,1,E,roadway,N,unclear,,2,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+378,S11,18:33,pedestrian,2,W,sidewalk,Y,unclear,,2,False,False,,pedestrian,False,True,False,False,False,2,B,weekday,18:30,N,2,sunny,False
+379,S11,18:33,van_truck,1,W,roadway,N,unclear,,2,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+380,S11,18:34,car,1,W,roadway,N,unclear,,3,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+381,S11,18:34,car,1,W,roadway,N,stops_or_parks,,3,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+382,S11,18:35,none,0,,,,,no traffic this minute,4,True,False,,none,False,False,False,False,False,0,B,weekday,18:30,N,2,sunny,False
+383,S11,18:36,pedestrian,2,E,sidewalk,N,through,stroller,5,False,False,,pedestrian,False,True,False,False,False,2,B,weekday,18:30,N,2,sunny,False
+384,S11,18:36,car,1,E,roadway,N,unclear,U-turn at barrier,5,False,False,,car_van,False,True,True,True,False,1,B,weekday,18:30,N,2,sunny,False
+385,S11,18:36,pedestrian,2,crossing,roadway,N,through,with backpack,5,False,False,,pedestrian,False,False,True,False,False,2,B,weekday,18:30,N,2,sunny,False
+386,S11,18:37,none,0,,,,,no traffic this minute,6,True,False,,none,False,False,False,False,False,0,B,weekday,18:30,N,2,sunny,False
+387,S11,18:38,car,1,E,roadway,N,stops_or_parks,,7,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+388,S11,18:39,pedestrian,2,E,both,N,through,,8,False,False,,pedestrian,False,True,True,False,False,2,B,weekday,18:30,N,2,sunny,False
+389,S11,18:39,car,1,E,roadway,N,through,,8,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+390,S11,18:39,car,1,E,roadway,N,unclear,U-turn at barrier,8,False,False,,car_van,False,True,True,True,False,1,B,weekday,18:30,N,2,sunny,False
+391,S11,18:39,pedestrian,2,W,sidewalk,N,through,stroller,8,False,False,,pedestrian,False,True,False,False,False,2,B,weekday,18:30,N,2,sunny,False
+392,S11,18:39,car,1,E,roadway,N,stops_or_parks,,8,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+393,S11,18:39,pedestrian,3,E,roadway,N,through,,8,False,False,,pedestrian,False,True,True,False,False,3,B,weekday,18:30,N,2,sunny,False
+394,S11,18:40,none,0,,,,,no traffic this minute,9,True,False,,none,False,False,False,False,False,0,B,weekday,18:30,N,2,sunny,False
+395,S11,18:41,pedestrian,1,E,sidewalk,N,unclear,,10,False,False,,pedestrian,False,True,False,False,False,1,B,weekday,18:30,N,2,sunny,False
+396,S11,18:41,bicycle,1,E,both,Y,through,,10,False,False,,pedal,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+397,S11,18:42,van_truck,1,E,roadway,N,stops_or_parks,delivery van,11,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+398,S11,18:42,e_bike,1,W,both,N,through,rode around barrier on sidewalk,11,False,False,,pedal,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+399,S11,18:43,van_truck,1,W,roadway,N,unclear,,12,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+400,S11,18:43,pedestrian,1,E,sidewalk,N,through,,12,False,False,,pedestrian,False,True,False,False,False,1,B,weekday,18:30,N,2,sunny,False
+401,S11,18:43,car,1,W,roadway,N,stops_or_parks,,12,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+402,S11,18:44,car,1,W,roadway,N,stops_or_parks,,13,False,False,,car_van,False,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+403,S11,18:44,pedestrian,1,W,sidewalk,N,through,with backpack,13,False,False,,pedestrian,False,True,False,False,False,1,B,weekday,18:30,N,2,sunny,False
+404,S11,18:45,pedestrian,2,E,sidewalk,Y,through,,14,False,False,,pedestrian,False,True,False,False,False,2,B,weekday,18:30,N,2,sunny,False
+405,S11,18:45,motorcycle,1,E,roadway,N,through,,14,False,False,,gas_small,True,True,True,False,False,1,B,weekday,18:30,N,2,sunny,False
+406,S12,15:03,none,0,,,,,no traffic this minute,0,True,False,,none,False,False,False,False,False,0,A,weekday,15:00,Y,3,cloudy,False
+407,S12,15:04,car,1,W,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+408,S12,15:04,pedestrian,2,W,roadway,N,through,,1,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,15:00,Y,3,cloudy,False
+409,S12,15:04,pedestrian,1,crossing,sidewalk,N,through,,1,False,False,,pedestrian,False,False,False,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+410,S12,15:05,van_truck,1,E,roadway,N,stops_or_parks,garbage truck,2,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+411,S12,15:05,van_truck,1,W,roadway,N,through,,2,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+412,S12,15:05,pedestrian,3,W,roadway,N,through,with dog,2,False,False,,pedestrian,False,True,True,False,False,3,A,weekday,15:00,Y,3,cloudy,False
+413,S12,15:05,pedestrian,2,unknown,roadway,N,through,with dog,2,False,False,,pedestrian,False,False,True,False,False,2,A,weekday,15:00,Y,3,cloudy,False
+414,S12,15:05,car,1,W,roadway,N,through,,2,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+415,S12,15:06,pedestrian,2,E,sidewalk,Y,through,,3,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,Y,3,cloudy,False
+416,S12,15:06,e_bike,1,W,roadway,Y,through,teen rider,3,False,False,,pedal,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+417,S12,15:06,pedestrian,1,E,sidewalk,N,stops_or_parks,,3,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+418,S12,15:07,pedestrian,1,W,both,N,through,with backpack,4,False,False,,pedestrian,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+419,S12,15:07,car,1,E,roadway,N,stops_or_parks,,4,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+420,S12,15:08,car,1,E,roadway,N,unclear,,5,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+421,S12,15:08,car,1,E,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+422,S12,15:09,pedestrian,1,W,sidewalk,N,through,,6,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+423,S12,15:09,pedestrian,2,W,sidewalk,N,through,,6,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,Y,3,cloudy,False
+424,S12,15:10,car,1,E,roadway,N,stops_or_parks,,7,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+425,S12,15:10,car,1,W,roadway,N,stops_or_parks,,7,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+426,S12,15:10,kick_scooter,1,W,roadway,N,through,,7,False,False,,pedal,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+427,S12,15:11,bicycle,1,E,sidewalk,N,through,,8,False,False,,pedal,False,True,False,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+428,S12,15:11,pedestrian,2,E,sidewalk,Y,unclear,,8,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,Y,3,cloudy,False
+429,S12,15:11,e_bike,1,E,both,N,through,Divvy e-bike,8,False,False,,pedal,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+430,S12,15:11,construction_vehicle,1,E,roadway,N,stops_or_parks,dump truck,8,False,False,,construction,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+431,S12,15:12,van_truck,1,W,roadway,N,stops_or_parks,delivery van,9,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+432,S12,15:13,none,0,,,,,no traffic this minute,10,True,False,,none,False,False,False,False,False,0,A,weekday,15:00,Y,3,cloudy,False
+433,S12,15:14,car,1,W,roadway,N,through,,11,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+434,S12,15:15,bicycle,1,W,both,N,through,,12,False,False,,pedal,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+435,S12,15:15,e_scooter,1,E,both,Y,through,students after school,12,False,False,,e_scooter,True,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+436,S12,15:15,pedestrian,1,E,both,N,through,,12,False,False,,pedestrian,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+437,S12,15:16,car,1,W,roadway,N,unclear,,13,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+438,S12,15:16,car,1,W,roadway,N,stops_or_parks,,13,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+439,S12,15:16,pedestrian,2,E,sidewalk,N,through,with dog,13,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,Y,3,cloudy,False
+440,S12,15:17,pedestrian,5,E,roadway,N,stops_or_parks,,14,False,False,,pedestrian,False,True,True,False,False,5,A,weekday,15:00,Y,3,cloudy,False
+441,S12,15:17,pedestrian,3,W,sidewalk,N,through,,14,False,False,,pedestrian,False,True,False,False,False,3,A,weekday,15:00,Y,3,cloudy,False
+442,S12,15:17,e_bike,1,E,roadway,Y,through,teen rider,14,False,False,,pedal,False,True,True,False,False,1,A,weekday,15:00,Y,3,cloudy,False
+443,S13,8:00,none,0,,,,,no traffic this minute,0,True,False,,none,False,False,False,False,False,0,A,weekend,08:00,N,3,sunny,False
+444,S13,8:01,none,0,,,,,no traffic this minute,1,True,False,,none,False,False,False,False,False,0,A,weekend,08:00,N,3,sunny,False
+445,S13,8:02,none,0,,,,,no traffic this minute,2,True,False,,none,False,False,False,False,False,0,A,weekend,08:00,N,3,sunny,False
+446,S13,8:03,none,0,,,,,no traffic this minute,3,True,False,,none,False,False,False,False,False,0,A,weekend,08:00,N,3,sunny,False
+447,S13,8:04,pedestrian,1,E,both,N,stops_or_parks,,4,False,False,,pedestrian,False,True,True,False,False,1,A,weekend,08:00,N,3,sunny,False
+448,S13,8:05,bicycle,1,W,sidewalk,N,through,,5,False,False,,pedal,False,True,False,False,False,1,A,weekend,08:00,N,3,sunny,False
+449,S13,8:06,car,1,W,roadway,N,through,,6,False,False,,car_van,False,True,True,False,False,1,A,weekend,08:00,N,3,sunny,False
+450,S13,8:07,pedestrian,1,W,sidewalk,N,unclear,,7,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,08:00,N,3,sunny,False
+451,S13,8:08,car,1,E,roadway,N,unclear,,8,False,False,,car_van,False,True,True,False,False,1,A,weekend,08:00,N,3,sunny,False
+452,S13,8:09,pedestrian,1,W,sidewalk,N,through,,9,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,08:00,N,3,sunny,False
+453,S13,8:09,pedestrian,1,unknown,roadway,N,through,with backpack,9,False,False,,pedestrian,False,False,True,False,False,1,A,weekend,08:00,N,3,sunny,False
+454,S13,8:09,bicycle,1,W,roadway,N,through,,9,False,False,,pedal,False,True,True,False,False,1,A,weekend,08:00,N,3,sunny,False
+455,S13,8:10,none,0,,,,,no traffic this minute,10,True,False,,none,False,False,False,False,False,0,A,weekend,08:00,N,3,sunny,False
+456,S13,8:11,pedestrian,4,W,both,N,stops_or_parks,,11,False,False,,pedestrian,False,True,True,False,False,4,A,weekend,08:00,N,3,sunny,False
+457,S13,8:12,kick_scooter,1,W,roadway,N,through,,12,False,False,,pedal,False,True,True,False,False,1,A,weekend,08:00,N,3,sunny,False
+458,S13,8:13,pedestrian,5,E,sidewalk,N,through,,13,False,False,,pedestrian,False,True,False,False,False,5,A,weekend,08:00,N,3,sunny,False
+459,S13,8:14,pedestrian,1,E,sidewalk,N,through,,14,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,08:00,N,3,sunny,False
+460,S13,8:14,motorcycle,1,W,roadway,N,through,cut through closure,14,False,False,,gas_small,True,True,True,False,True,1,A,weekend,08:00,N,3,sunny,False
+461,S14,15:00,car,1,E,roadway,N,through,,0,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+462,S14,15:00,e_scooter,1,W,roadway,Y,through,students after school,0,False,False,,e_scooter,True,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+463,S14,15:01,pedestrian,1,E,sidewalk,N,through,,1,False,False,,pedestrian,False,True,False,False,False,1,C,weekend,15:00,N,0,sunny,False
+464,S14,15:01,car,1,E,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+465,S14,15:01,bicycle,1,W,roadway,N,through,,1,False,False,,pedal,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+466,S14,15:02,car,1,E,roadway,N,through,,2,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+467,S14,15:02,car,1,W,roadway,N,through,,2,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+468,S14,15:03,pedestrian,1,E,sidewalk,N,through,stroller,3,False,False,,pedestrian,False,True,False,False,False,1,C,weekend,15:00,N,0,sunny,False
+469,S14,15:03,car,1,E,roadway,N,through,,3,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+470,S14,15:03,pedestrian,3,W,sidewalk,N,stops_or_parks,,3,False,False,,pedestrian,False,True,False,False,False,3,C,weekend,15:00,N,0,sunny,False
+471,S14,15:03,bicycle,1,E,sidewalk,N,through,,3,False,False,,pedal,False,True,False,False,False,1,C,weekend,15:00,N,0,sunny,False
+472,S14,15:03,car,1,unknown,roadway,N,through,,3,False,False,,car_van,False,False,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+473,S14,15:04,none,0,,,,,no traffic this minute,4,True,False,,none,False,False,False,False,False,0,C,weekend,15:00,N,0,sunny,False
+474,S14,15:05,pedestrian,1,E,sidewalk,N,through,with dog,5,False,False,,pedestrian,False,True,False,False,False,1,C,weekend,15:00,N,0,sunny,False
+475,S14,15:05,car,1,E,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+476,S14,15:05,pedestrian,1,E,sidewalk,N,unclear,,5,False,False,,pedestrian,False,True,False,False,False,1,C,weekend,15:00,N,0,sunny,False
+477,S14,15:05,car,1,W,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+478,S14,15:06,none,0,,,,,no traffic this minute,6,True,False,,none,False,False,False,False,False,0,C,weekend,15:00,N,0,sunny,False
+479,S14,15:07,pedestrian,2,W,sidewalk,Y,unclear,stroller,7,False,False,,pedestrian,False,True,False,False,False,2,C,weekend,15:00,N,0,sunny,False
+480,S14,15:08,pedestrian,2,E,sidewalk,N,through,,8,False,False,,pedestrian,False,True,False,False,False,2,C,weekend,15:00,N,0,sunny,False
+481,S14,15:08,car,1,E,roadway,N,through,,8,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+482,S14,15:09,car,1,W,roadway,N,through,,9,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+483,S14,15:09,pedestrian,2,unknown,sidewalk,N,unclear,,9,False,False,,pedestrian,False,False,False,False,False,2,C,weekend,15:00,N,0,sunny,False
+484,S14,15:10,car,1,W,roadway,N,unclear,,10,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+485,S14,15:10,car,1,W,roadway,N,unclear,,10,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+486,S14,15:11,none,0,,,,,no traffic this minute,11,True,False,,none,False,False,False,False,False,0,C,weekend,15:00,N,0,sunny,False
+487,S14,15:12,pedestrian,2,E,sidewalk,N,unclear,,12,False,False,,pedestrian,False,True,False,False,False,2,C,weekend,15:00,N,0,sunny,False
+488,S14,15:12,pedestrian,4,E,sidewalk,Y,through,,12,False,False,,pedestrian,False,True,False,False,False,4,C,weekend,15:00,N,0,sunny,False
+489,S14,15:13,pedestrian,1,W,sidewalk,N,through,,13,False,False,,pedestrian,False,True,False,False,False,1,C,weekend,15:00,N,0,sunny,False
+490,S14,15:13,car,1,W,roadway,N,unclear,,13,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+491,S14,15:14,car,1,W,roadway,N,through,,14,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+492,S14,15:14,car,1,E,roadway,N,through,,14,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+493,S14,15:14,car,1,W,roadway,N,through,,14,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+494,S14,15:14,car,1,unknown,roadway,Y,through,,14,False,False,,car_van,False,False,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+495,S14,15:14,car,1,W,roadway,N,through,,14,False,False,,car_van,False,True,True,False,False,1,C,weekend,15:00,N,0,sunny,False
+496,S15,21:00,none,0,,,,,no traffic this minute,0,True,False,,none,False,False,False,False,False,0,A,weekend,21:00,N,3,other,False
+497,S15,21:01,moped,1,E,roadway,N,through,delivery rider,1,False,False,,gas_small,True,True,True,False,False,1,A,weekend,21:00,N,3,other,False
+498,S15,21:02,pedestrian,2,W,sidewalk,N,through,,2,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,21:00,N,3,other,False
+499,S15,21:02,minibike,2,W,both,Y,through,no helmets,2,False,False,,gas_small,True,True,True,False,False,2,A,weekend,21:00,N,3,other,False
+500,S15,21:02,car,1,E,roadway,N,through,,2,False,False,,car_van,False,True,True,False,False,1,A,weekend,21:00,N,3,other,False
+501,S15,21:03,pedestrian,4,W,sidewalk,N,through,with backpack,3,False,False,,pedestrian,False,True,False,False,False,4,A,weekend,21:00,N,3,other,False
+502,S15,21:04,car,1,W,roadway,N,through,,4,False,False,,car_van,False,True,True,False,False,1,A,weekend,21:00,N,3,other,False
+503,S15,21:05,e_bike,1,W,roadway,N,through,,5,False,False,,pedal,False,True,True,False,False,1,A,weekend,21:00,N,3,other,False
+504,S15,21:05,e_scooter,1,E,sidewalk,N,through,,5,False,False,,e_scooter,True,True,False,False,False,1,A,weekend,21:00,N,3,other,False
+505,S15,21:06,car,1,W,roadway,N,through,,6,False,False,,car_van,False,True,True,False,False,1,A,weekend,21:00,N,3,other,False
+506,S15,21:06,minibike,4,E,roadway,N,through,wheelies down the block,6,False,False,,gas_small,True,True,True,False,False,4,A,weekend,21:00,N,3,other,False
+507,S15,21:06,minibike,2,E,both,Y,unclear,"same group as 21:02, riding laps",6,False,True,21:02,gas_small,True,True,True,False,False,0,A,weekend,21:00,N,3,other,False
+508,S15,21:07,none,0,,,,,no traffic this minute,7,True,False,,none,False,False,False,False,False,0,A,weekend,21:00,N,3,other,False
+509,S15,21:08,none,0,,,,,no traffic this minute,8,True,False,,none,False,False,False,False,False,0,A,weekend,21:00,N,3,other,False
+510,S15,21:09,pedestrian,4,E,sidewalk,N,through,,9,False,False,,pedestrian,False,True,False,False,False,4,A,weekend,21:00,N,3,other,False
+511,S15,21:10,none,0,,,,,no traffic this minute,10,True,False,,none,False,False,False,False,False,0,A,weekend,21:00,N,3,other,False
+512,S15,21:11,motorcycle,1,E,roadway,N,through,,11,False,False,,gas_small,True,True,True,False,False,1,A,weekend,21:00,N,3,other,False
+513,S15,21:12,car,1,E,roadway,N,unclear,,12,False,False,,car_van,False,True,True,False,False,1,A,weekend,21:00,N,3,other,False
+514,S15,21:12,pedestrian,2,E,sidewalk,N,stops_or_parks,,12,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,21:00,N,3,other,False
+515,S15,21:13,none,0,,,,,no traffic this minute,13,True,False,,none,False,False,False,False,False,0,A,weekend,21:00,N,3,other,False
+516,S15,21:14,pedestrian,1,E,sidewalk,N,unclear,,14,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,21:00,N,3,other,False
+517,S15,21:14,pedestrian,1,E,both,N,through,,14,False,False,,pedestrian,False,True,True,False,False,1,A,weekend,21:00,N,3,other,False
+518,S16,15:02,car,1,E,roadway,N,through,,0,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+519,S16,15:02,minibike,3,W,roadway,N,unclear,no helmets,0,False,False,,gas_small,True,True,True,False,False,3,A,weekend,15:00,N,3,sunny,False
+520,S16,15:03,car,1,W,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+521,S16,15:03,car,1,E,roadway,Y,stops_or_parks,,1,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+522,S16,15:03,e_scooter,1,W,sidewalk,Y,through,students after school,1,False,False,,e_scooter,True,True,False,False,False,1,A,weekend,15:00,N,3,sunny,False
+523,S16,15:04,car,2,E,roadway,N,unclear,,2,False,False,,car_van,False,True,True,False,False,2,A,weekend,15:00,N,3,sunny,False
+524,S16,15:05,pedestrian,3,crossing,sidewalk,N,stops_or_parks,with backpack,3,False,False,,pedestrian,False,False,False,False,False,3,A,weekend,15:00,N,3,sunny,False
+525,S16,15:05,pedestrian,4,E,sidewalk,N,unclear,,3,False,False,,pedestrian,False,True,False,False,False,4,A,weekend,15:00,N,3,sunny,False
+526,S16,15:05,pedestrian,1,E,sidewalk,N,through,stroller,3,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,15:00,N,3,sunny,False
+527,S16,15:05,car,1,E,roadway,N,stops_or_parks,,3,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+528,S16,15:05,pedestrian,2,W,sidewalk,Y,through,,3,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,15:00,N,3,sunny,False
+529,S16,15:06,pedestrian,2,E,both,Y,through,,4,False,False,,pedestrian,False,True,True,False,False,2,A,weekend,15:00,N,3,sunny,False
+530,S16,15:07,car,1,E,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+531,S16,15:07,minibike,3,E,both,N,unclear,no helmets,5,False,False,,gas_small,True,True,True,False,False,3,A,weekend,15:00,N,3,sunny,False
+532,S16,15:07,car,1,W,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+533,S16,15:07,pedestrian,1,E,roadway,N,through,,5,False,False,,pedestrian,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+534,S16,15:08,pedestrian,2,E,sidewalk,N,through,,6,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,15:00,N,3,sunny,False
+535,S16,15:08,pedestrian,2,E,sidewalk,N,unclear,,6,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,15:00,N,3,sunny,False
+536,S16,15:08,pedestrian,2,W,sidewalk,Y,through,,6,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,15:00,N,3,sunny,False
+537,S16,15:09,car,1,E,roadway,N,stops_or_parks,,7,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+538,S16,15:09,pedestrian,2,W,sidewalk,N,stops_or_parks,,7,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,15:00,N,3,sunny,False
+539,S16,15:10,pedestrian,2,E,sidewalk,N,through,,8,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,15:00,N,3,sunny,False
+540,S16,15:10,bicycle,1,W,roadway,N,through,,8,False,False,,pedal,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+541,S16,15:10,bicycle,1,W,roadway,N,through,,8,False,False,,pedal,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+542,S16,15:11,car,1,E,roadway,N,through,,9,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+543,S16,15:11,minibike,3,W,both,N,unclear,"same group as 15:07, riding laps",9,False,True,15:07,gas_small,True,True,True,False,False,0,A,weekend,15:00,N,3,sunny,False
+544,S16,15:12,pedestrian,1,W,sidewalk,N,through,,10,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,15:00,N,3,sunny,False
+545,S16,15:13,pedestrian,2,crossing,roadway,N,through,with backpack,11,False,False,,pedestrian,False,False,True,False,False,2,A,weekend,15:00,N,3,sunny,False
+546,S16,15:13,e_scooter,1,W,roadway,N,through,shared scooter,11,False,False,,e_scooter,True,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+547,S16,15:13,pedestrian,1,crossing,sidewalk,N,through,,11,False,False,,pedestrian,False,False,False,False,False,1,A,weekend,15:00,N,3,sunny,False
+548,S16,15:14,car,1,E,roadway,N,through,,12,False,False,,car_van,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+549,S16,15:14,pedestrian,2,unknown,sidewalk,N,unclear,,12,False,False,,pedestrian,False,False,False,False,False,2,A,weekend,15:00,N,3,sunny,False
+550,S16,15:15,pedestrian,1,E,roadway,N,stops_or_parks,,13,False,False,,pedestrian,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+551,S16,15:16,e_bike,1,E,roadway,Y,through,teen rider,14,False,False,,pedal,False,True,True,False,False,1,A,weekend,15:00,N,3,sunny,False
+552,S16,15:16,pedestrian,1,crossing,sidewalk,N,unclear,,14,False,False,,pedestrian,False,False,False,False,False,1,A,weekend,15:00,N,3,sunny,False
+553,S17,18:30,car,1,W,roadway,N,unclear,,0,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+554,S17,18:30,car,1,W,roadway,N,through,,0,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+555,S17,18:30,pedestrian,1,W,sidewalk,N,unclear,,0,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,18:30,N,3,sunny,False
+556,S17,18:31,none,0,,,,,no traffic this minute,1,True,False,,none,False,False,False,False,False,0,A,weekend,18:30,N,3,sunny,False
+557,S17,18:32,pedestrian,3,W,sidewalk,Y,through,,2,False,False,,pedestrian,False,True,False,False,False,3,A,weekend,18:30,N,3,sunny,False
+558,S17,18:32,pedestrian,1,W,sidewalk,N,unclear,,2,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,18:30,N,3,sunny,False
+559,S17,18:32,pedestrian,1,crossing,roadway,N,through,,2,False,False,,pedestrian,False,False,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+560,S17,18:33,car,1,W,roadway,N,through,,3,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+561,S17,18:33,pedestrian,2,W,sidewalk,Y,through,,3,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,18:30,N,3,sunny,False
+562,S17,18:33,car,1,W,roadway,N,through,,3,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+563,S17,18:34,car,1,W,roadway,N,through,,4,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+564,S17,18:34,minibike,2,E,both,Y,unclear,"no plates, loud",4,False,False,,gas_small,True,True,True,False,False,2,A,weekend,18:30,N,3,sunny,False
+565,S17,18:35,car,1,E,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+566,S17,18:35,pedestrian,1,W,sidewalk,N,through,with backpack,5,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,18:30,N,3,sunny,False
+567,S17,18:35,car,2,W,roadway,N,through,,5,False,False,,car_van,False,True,True,False,False,2,A,weekend,18:30,N,3,sunny,False
+568,S17,18:35,e_scooter,2,E,both,N,through,,5,False,False,,e_scooter,True,True,True,False,False,2,A,weekend,18:30,N,3,sunny,False
+569,S17,18:36,minibike,2,W,both,Y,unclear,"same group as 18:34, riding laps",6,False,True,18:34,gas_small,True,True,True,False,False,0,A,weekend,18:30,N,3,sunny,False
+570,S17,18:36,pedestrian,1,E,sidewalk,N,stops_or_parks,,6,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,18:30,N,3,sunny,False
+571,S17,18:37,pedestrian,1,W,sidewalk,N,unclear,,7,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,18:30,N,3,sunny,False
+572,S17,18:37,pedestrian,3,E,sidewalk,N,through,with backpack,7,False,False,,pedestrian,False,True,False,False,False,3,A,weekend,18:30,N,3,sunny,False
+573,S17,18:38,pedestrian,1,E,roadway,N,through,,8,False,False,,pedestrian,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+574,S17,18:38,pedestrian,1,crossing,roadway,N,through,,8,False,False,,pedestrian,False,False,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+575,S17,18:39,car,1,W,roadway,N,unclear,,9,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+576,S17,18:39,car,1,W,roadway,N,unclear,,9,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+577,S17,18:39,motorcycle,1,W,roadway,N,through,cut through closure,9,False,False,,gas_small,True,True,True,False,True,1,A,weekend,18:30,N,3,sunny,False
+578,S17,18:40,car,1,W,roadway,N,through,,10,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+579,S17,18:40,motorcycle,1,E,roadway,N,through,loud exhaust,10,False,False,,gas_small,True,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+580,S17,18:40,pedestrian,1,W,sidewalk,N,through,,10,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,18:30,N,3,sunny,False
+581,S17,18:40,car,1,E,roadway,N,stops_or_parks,,10,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+582,S17,18:40,pedestrian,1,W,sidewalk,N,through,,10,False,False,,pedestrian,False,True,False,False,False,1,A,weekend,18:30,N,3,sunny,False
+583,S17,18:40,e_bike,1,E,sidewalk,N,stops_or_parks,"delivery rider, insulated bag",10,False,False,,pedal,False,True,False,False,False,1,A,weekend,18:30,N,3,sunny,False
+584,S17,18:40,pedestrian,2,E,sidewalk,Y,unclear,,10,False,False,,pedestrian,False,True,False,False,False,2,A,weekend,18:30,N,3,sunny,False
+585,S17,18:41,none,0,,,,,no traffic this minute,11,True,False,,none,False,False,False,False,False,0,A,weekend,18:30,N,3,sunny,False
+586,S17,18:42,e_scooter,1,W,roadway,N,through,shared scooter,12,False,False,,e_scooter,True,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+587,S17,18:43,car,1,E,roadway,N,through,,13,False,False,,car_van,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+588,S17,18:43,pedestrian,2,E,roadway,N,unclear,,13,False,False,,pedestrian,False,True,True,False,False,2,A,weekend,18:30,N,3,sunny,False
+589,S17,18:43,e_bike,1,E,roadway,N,through,Divvy e-bike,13,False,False,,pedal,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+590,S17,18:43,bicycle,1,E,roadway,N,through,,13,False,False,,pedal,False,True,True,False,False,1,A,weekend,18:30,N,3,sunny,False
+591,S17,18:44,motorcycle,1,W,roadway,N,through,cut through closure,14,False,False,,gas_small,True,True,True,False,True,1,A,weekend,18:30,N,3,sunny,False
+592,S18,18:31,car,1,W,roadway,N,stops_or_parks,,0,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+593,S18,18:32,car,1,E,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+594,S18,18:32,car,1,W,roadway,N,through,,1,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+595,S18,18:32,pedestrian,2,W,roadway,N,through,,1,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,18:30,N,3,sunny,False
+596,S18,18:32,pedestrian,2,E,roadway,Y,stops_or_parks,,1,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,18:30,N,3,sunny,False
+597,S18,18:33,pedestrian,2,W,roadway,N,through,stroller,2,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,18:30,N,3,sunny,False
+598,S18,18:34,car,1,W,roadway,N,through,,3,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+599,S18,18:34,bicycle,1,E,both,N,through,,3,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+600,S18,18:35,e_bike,1,E,roadway,N,through,Divvy e-bike,4,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+601,S18,18:36,car,1,W,roadway,N,unclear,,5,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+602,S18,18:36,e_scooter,1,E,sidewalk,N,through,shared scooter,5,False,False,,e_scooter,True,True,False,False,False,1,A,weekday,18:30,N,3,sunny,False
+603,S18,18:37,pedestrian,1,unknown,roadway,N,through,with dog,6,False,False,,pedestrian,False,False,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+604,S18,18:37,car,2,E,roadway,N,unclear,,6,False,False,,car_van,False,True,True,False,False,2,A,weekday,18:30,N,3,sunny,False
+605,S18,18:37,car,1,E,roadway,N,through,,6,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+606,S18,18:37,pedestrian,4,W,sidewalk,N,through,,6,False,False,,pedestrian,False,True,False,False,False,4,A,weekday,18:30,N,3,sunny,False
+607,S18,18:38,car,1,E,roadway,N,stops_or_parks,,7,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+608,S18,18:39,pedestrian,2,W,sidewalk,Y,through,,8,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,18:30,N,3,sunny,False
+609,S18,18:39,pedestrian,1,unknown,sidewalk,N,stops_or_parks,with backpack,8,False,False,,pedestrian,False,False,False,False,False,1,A,weekday,18:30,N,3,sunny,False
+610,S18,18:40,pedestrian,4,E,sidewalk,N,through,,9,False,False,,pedestrian,False,True,False,False,False,4,A,weekday,18:30,N,3,sunny,False
+611,S18,18:40,e_bike,1,E,sidewalk,N,through,Divvy e-bike,9,False,False,,pedal,False,True,False,False,False,1,A,weekday,18:30,N,3,sunny,False
+612,S18,18:40,pedestrian,1,E,sidewalk,N,through,with dog,9,False,False,,pedestrian,False,True,False,False,False,1,A,weekday,18:30,N,3,sunny,False
+613,S18,18:40,pedestrian,2,W,sidewalk,N,unclear,,9,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,18:30,N,3,sunny,False
+614,S18,18:40,car,1,E,roadway,N,unclear,,9,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+615,S18,18:40,motorcycle,1,E,roadway,N,through,loud exhaust,9,False,False,,gas_small,True,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+616,S18,18:41,pedestrian,2,E,sidewalk,Y,through,,10,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,18:30,N,3,sunny,False
+617,S18,18:41,car,1,W,roadway,N,stops_or_parks,,10,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+618,S18,18:41,car,1,W,roadway,N,unclear,,10,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+619,S18,18:41,car,1,E,roadway,N,stops_or_parks,,10,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+620,S18,18:42,pedestrian,2,E,sidewalk,N,through,,11,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,18:30,N,3,sunny,False
+621,S18,18:42,pedestrian,1,E,both,N,through,,11,False,False,,pedestrian,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+622,S18,18:42,e_bike,1,W,roadway,N,through,"delivery rider, insulated bag",11,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+623,S18,18:42,pedestrian,2,W,sidewalk,N,through,with dog,11,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,18:30,N,3,sunny,False
+624,S18,18:43,pedestrian,3,E,sidewalk,N,through,,12,False,False,,pedestrian,False,True,False,False,False,3,A,weekday,18:30,N,3,sunny,False
+625,S18,18:43,car,1,E,roadway,N,through,,12,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+626,S18,18:43,van_truck,1,W,roadway,N,stops_or_parks,landscaping truck,12,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+627,S18,18:44,car,1,W,roadway,N,through,,13,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+628,S18,18:44,e_bike,1,E,roadway,N,through,,13,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+629,S18,18:45,car,1,W,roadway,N,through,,14,False,False,,car_van,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+630,S18,18:45,bicycle,1,E,roadway,N,through,,14,False,False,,pedal,False,True,True,False,False,1,A,weekday,18:30,N,3,sunny,False
+631,S18,18:45,minibike,5,W,roadway,Y,unclear,"no plates, loud",14,False,False,,gas_small,True,True,True,False,False,5,A,weekday,18:30,N,3,sunny,False
+632,S19,15:00,car,1,E,roadway,N,unclear,,0,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+633,S19,15:00,pedestrian,2,E,roadway,N,through,,0,False,False,,pedestrian,False,True,True,False,False,2,A,weekday,15:00,N,3,rain,False
+634,S19,15:01,pedestrian,4,crossing,roadway,Y,through,,1,False,False,,pedestrian,False,False,True,False,False,4,A,weekday,15:00,N,3,rain,False
+635,S19,15:02,car,1,E,roadway,N,stops_or_parks,,2,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+636,S19,15:02,car,1,W,roadway,N,through,,2,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+637,S19,15:02,e_bike,1,W,roadway,N,through,Divvy e-bike,2,False,False,,pedal,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+638,S19,15:03,pedestrian,1,crossing,sidewalk,N,through,,3,False,False,,pedestrian,False,False,False,False,False,1,A,weekday,15:00,N,3,rain,False
+639,S19,15:04,car,1,W,roadway,N,through,,4,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+640,S19,15:04,car,1,E,roadway,N,through,,4,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+641,S19,15:04,pedestrian,2,W,sidewalk,N,through,,4,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,N,3,rain,False
+642,S19,15:05,pedestrian,1,unknown,sidewalk,N,through,,5,False,False,,pedestrian,False,False,False,False,False,1,A,weekday,15:00,N,3,rain,False
+643,S19,15:05,moped,1,W,roadway,N,through,,5,False,False,,gas_small,True,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+644,S19,15:06,none,0,,,,,no traffic this minute,6,True,False,,none,False,False,False,False,False,0,A,weekday,15:00,N,3,rain,False
+645,S19,15:07,car,1,W,roadway,N,through,,7,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+646,S19,15:08,car,1,W,roadway,N,stops_or_parks,,8,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+647,S19,15:08,pedestrian,2,W,sidewalk,N,unclear,,8,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,N,3,rain,False
+648,S19,15:08,car,1,W,roadway,N,stops_or_parks,,8,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+649,S19,15:09,car,2,E,roadway,N,unclear,,9,False,False,,car_van,False,True,True,False,False,2,A,weekday,15:00,N,3,rain,False
+650,S19,15:09,car,1,W,roadway,N,unclear,,9,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+651,S19,15:09,car,1,W,roadway,N,unclear,,9,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+652,S19,15:10,car,1,E,roadway,N,through,,10,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+653,S19,15:10,pedestrian,4,W,sidewalk,N,through,stroller,10,False,False,,pedestrian,False,True,False,False,False,4,A,weekday,15:00,N,3,rain,False
+654,S19,15:10,pedestrian,2,E,sidewalk,Y,stops_or_parks,with dog,10,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,N,3,rain,False
+655,S19,15:11,e_scooter,1,W,roadway,N,through,shared scooter,11,False,False,,e_scooter,True,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+656,S19,15:12,car,1,W,roadway,Y,through,,12,False,False,,car_van,False,True,True,False,False,1,A,weekday,15:00,N,3,rain,False
+657,S19,15:13,pedestrian,2,E,sidewalk,N,through,,13,False,False,,pedestrian,False,True,False,False,False,2,A,weekday,15:00,N,3,rain,False
+658,S19,15:13,pedestrian,5,E,roadway,N,through,with dog,13,False,False,,pedestrian,False,True,True,False,False,5,A,weekday,15:00,N,3,rain,False
+659,S19,15:14,none,0,,,,,no traffic this minute,14,True,False,,none,False,False,False,False,False,0,A,weekday,15:00,N,3,rain,False

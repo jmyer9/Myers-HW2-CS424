@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who uses a closed road? Division St, Fall 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Who uses a closed road? Division St during construction</h1>
+  <p class="sub">20 fifteen-minute sessions I counted by hand, Sept 14-30 2026, at A (my balcony inside the closure),
+    B (the Spalding barrier) and C (Homan, outside the closure). Put sessions into Group 1 and Group 2 in the grid,
+    and every view below compares the two groups.</p>
+
+  <div class="controls">
+    <div><span class="h">Vehicle</span><span class="seg" id="vehicle"></span></div>
+    <div><span class="h">Count</span><span class="seg" id="countmode">
+      <button data-v="passes" aria-pressed="true">Passes (laps included)</button>
+      <button data-v="unique" aria-pressed="false">Unique groups</button></span></div>
+    <div><span class="h">Clicks add to</span><span class="seg" id="active">
+      <button class="g1" data-v="1" aria-pressed="true">Group 1</button>
+      <button class="g2" data-v="2" aria-pressed="false">Group 2</button></span>
+      <button class="btn" id="clear">Clear both</button></div>
+    <div><span class="h">Preset</span><select id="preset"></select></div>
+  </div>
+
+  <div class="top">
+    <section class="card">
+      <h2>When and where: one bar per session</h2>
+      <p class="hint">Click a bar to put that session in the active group (click again to take it out). Click a row label
+        or a time slot to make that whole row or column the active group. Solid = unique groups, hollow on top = repeat
+        laps by the same riders. The right and bottom edges show the per-session average. <b style="color:#c2410c">Orange
+        IDs</b> = construction crew working.</p>
+      <svg id="grid"></svg>
+    </section>
+    <section class="card">
+      <h2>Group 1 vs Group 2: per session</h2>
+      <p class="hint">Each dot is one session. The tick is the per-session average and the bar is how much that average
+        moves if you resample the sessions (bootstrap).</p>
+      <div id="cmp-text"></div>
+      <svg id="cmp"></svg>
+      <div class="boot-ctl">
+        <label>Interval <input type="range" id="conf" min="80" max="99" step="1" value="90"> <span id="confv">90%</span></label>
+        <label>Resamples <select id="nboot"><option>500</option><option selected>2000</option><option>10000</option></select></label>
+        <label><input type="checkbox" id="showhist" checked> show resampled differences</label>
+      </div>
+      <svg id="hist"></svg>
+    </section>
+  </div>
+
+  <section class="card stack">
+    <h2>How the street is used: groups vs each location</h2>
+    <p class="hint">Share of people or vehicles. n = how many that bar is based on. Group rows follow the grid selection.</p>
+    <svg id="usage"></svg>
+  </section>
+
+  <section class="card stack">
+    <h2>Replay: the selected sessions minute by minute</h2>
+    <p class="hint">Eastbound above the dashed line, westbound below, crossing or unknown on it. One square per person or
+      vehicle, the chosen vehicle type in color and everything else grey. Hollow squares are repeat laps. Hover the grid
+      to find a session here.</p>
+    <svg id="strips"></svg>
+  </section>
+  <p class="note">Sampling is uneven: A has 13 sessions, B has 4 and C has 3, and B and C have nothing after 6:30 pm.
+    Hatched cells have 0 sessions, which is different from 0 vehicles.</p>
+</main>
+<div id="tip"></div>
+<script src="lib/d3.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

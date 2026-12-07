@@ -1,0 +1,53 @@
+== f1_weekday_day_vs_evening (?preset=1)
+Minibike · moped · motorcycle, passes
+
+14 sessions: P1, S10, S12, S19
+2 passes in total, 0.50 per session
+23 sessions: S01, S03, S18
+12 passes in total, 4.00 per session
+Group 2 is higher by 3.50 passes per session, and the 90% interval of the difference (-5.42 to -1.58) doesn't cross 0. Group 1 came out higher in 0% of resamples.
+
+== f1_weekend_vs_weekday (?preset=2)
+Minibike · moped · motorcycle, passes
+
+16 sessions: S06, S08, S13, S15, S16, S17
+34 passes in total, 5.67 per session
+27 sessions: P1, S01, S03, S10, S12, S18, S19
+14 passes in total, 2.00 per session
+Group 1 is higher by 3.67 passes per session, and the 90% interval of the difference (0.98 to 6.31) doesn't cross 0. Group 1 came out higher in 99% of resamples.
+
+== f1_minibike_A_vs_rest (?preset=3)
+Minibike only, passes
+
+113 sessions: P1, S01, S03, S06, S08, S10, S12, S13, S15, S16, S17, S18, S19
+34 passes in total, 2.62 per session
+27 sessions: S02, S04, S05, S07, S09, S11, S14
+2 passes in total, 0.29 per session
+Group 1 is higher by 2.33 passes per session, and the 90% interval of the difference (0.95 to 3.79) doesn't cross 0. Group 1 came out higher in 100% of resamples.
+
+== f2_cars_barrier_vs_A (?preset=4)
+Car · van, passes
+
+14 sessions: S05, S07, S09, S11
+47 passes in total, 11.75 per session
+213 sessions: P1, S01, S03, S06, S08, S10, S12, S13, S15, S16, S17, S18, S19
+156 passes in total, 12.00 per session
+Difference is -0.25 passes per session, but the 90% interval (-4.42 to 3.62) crosses 0, so these sessions can't tell the groups apart. Group 1 came out higher in 47% of resamples.
+
+== f3_peds_closed_vs_outside (?preset=5)
+Pedestrian, passes
+
+117 sessions: P1, S01, S03, S05, S06, S07, S08, S09, S10, S11, S12, S13, S15, S16, S17, S18, S19
+396 passes in total, 23.29 per session
+23 sessions: S02, S04, S14
+66 passes in total, 22.00 per session
+Difference is 1.29 passes per session, but the 90% interval (-2.41 to 4.98) crosses 0, so these sessions can't tell the groups apart. Group 1 came out higher in 72% of resamples.
+
+== unresolved_crew (?preset=6)
+Minibike · moped · motorcycle, passes
+
+14 sessions: P1, S09, S10, S12
+1 passes in total, 0.25 per session
+23 sessions: S02, S04, S19
+2 passes in total, 0.67 per session
+Difference is -0.42 passes per session, but the 90% interval (-1.00 to 0.17) crosses 0, so these sessions can't tell the groups apart. Group 1 came out higher in 12% of resamples.
